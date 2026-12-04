@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز التقارير الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="reports.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+    <main class="main-content">
+
+        <div class="dashboard-container">
+
+            <!-- 1. هيدر الصفحة والبحث في التقارير -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-file-invoice-dollar"></i> <span id="rep-title">مركز التقارير الشاملة والتحليلات</span></h2>
+                    <p id="rep-subtitle">استخراج وتقطير التقارير المالية، التشغيلية، وتتبع حركة المبيعات والمخزون</p>
+                </div>
+                <div class="filter-controls">
+                    <!-- البحث المباشر في قائمة التقارير -->
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="بحث عن اسم التقرير..." data-en-ph="Search by report name..." class="search-input">
+                    </div>
+                    <!-- فلتر الفترة الزمنية للتقارير -->
+                    <div class="date-range-picker">
+                        <div class="date-input-group">
+                            <span class="date-label" id="rep-date-from">من:</span>
+                            <input type="date" class="date-input" value="2026-01-01">
+                        </div>
+                        <div class="date-input-group">
+                            <span class="date-label" id="rep-date-to">إلى:</span>
+                            <input type="date" class="date-input" value="2026-08-28">
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2. كروت الفئات السريعة للتقارير (Quick Filters) -->
+            <div class="budget-tabs">
+                <button class="tab-btn active"><i class="fa-solid fa-border-all"></i> <span id="rep-tab1">جميع التقارير</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-scale-balanced"></i> <span id="rep-tab2">تقارير مالية ومحاسبية</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-chart-line-up"></i> <span id="rep-tab3">تقارير المبيعات والعملاء</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-boxes-stacked"></i> <span id="rep-tab4">تقارير المخزون والمشتريات</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-receipt"></i> <span id="rep-tab5">التقارير الضريبية والزكاة</span></button>
+            </div>
+
+            <!-- 3. شبكة التقارير الشاملة (Reports Grid) -->
+            <div class="reports-grid">
+
+                <!-- فئة التقارير المالية -->
+                <div class="report-card">
+                    <div class="report-icon"><i class="fa-solid fa-file-waveform"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Income Statement (P&L)">قائمة الدخل (P&L Statement)</h4>
+                        <p data-en="Total revenues, costs, expenses, and net profit for the selected period.">إجمالي الإيرادات، التكاليف، المصروفات، وصافي الأرباح عن الفترة المحدد.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Statement of Financial Position (Balance Sheet)">قائمة المركز المالي (الميزانية العمومية)</h4>
+                        <p data-en="Summary report of the entity's assets, liabilities, and equity.">تقرير ملخص الأصول، الخصوم، وحقوق الملكية للمنشأة.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon"><i class="fa-solid fa-scale-unbalanced"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Trial Balance">ميزان المراجعة (Trial Balance)</h4>
+                        <p data-en="Displays the movement and balance of debit and credit balances across the entire chart of accounts.">عرض حركة وتوازن الأرصدة المدينة والدائنة لجميع شجرة الحسابات.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <!-- فئة المبيعات والعملاء -->
+                <div class="report-card">
+                    <div class="report-icon icon-success"><i class="fa-solid fa-chart-column"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Sales Report by Products & Categories">تقرير المبيعات حسب المنتجات والفئات</h4>
+                        <p data-en="Analysis of best-selling and most profitable product items.">تحليل أصناف المنتجات الأكثر مبيعاً والأعلى تحقيقاً للأرباح.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon icon-success"><i class="fa-solid fa-users-between-lines"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Aging Receivables">أعمار ديون العملاء (Aging Receivables)</h4>
+                        <p data-en="Tracking amounts due from customers, segmented by delay periods (30-60-90 days).">متابعة المبالغ المستحقة على العملاء مقسمة بحسب فترات التأخير (30-60-90 يوماً).</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <!-- فئة المخزون والمشتريات -->
+                <div class="report-card">
+                    <div class="report-icon icon-warning"><i class="fa-solid fa-boxes-packing"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Inventory Movement & Cost Report (Inventory Ledger)">تقرير حركة وتكلفة المخزون (Inventory Ledger)</h4>
+                        <p data-en="Statement of issue and receipt movements, and average cost change per item.">كشف حركات الصرف، الوارد، وتغير متوسط التكلفة لكل صنف.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon icon-warning"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Slow-Moving & Risk Inventory Report">تقرير المخزون الراكد والمخاطر (Slow-Moving)</h4>
+                        <p data-en="Identifying goods that haven't moved for long periods to prevent cash flow freezing.">تحديد البضائع التي لم تتحرك لفترات طويلة لمنع تجميد السيولة.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <!-- فئة الضرائب والاقرارات -->
+                <div class="report-card">
+                    <div class="report-icon icon-danger"><i class="fa-solid fa-percent"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Tax Return / VAT Return">الإقرار الضريبي / ضريبة القيمة المضافة (VAT Return)</h4>
+                        <p data-en="Summary of output tax (sales) and input tax (purchases) ready for filing.">ملخص ضريبة المخرجات (المبيعات) وضريبة المدخلات (المشتريات) الجاهزة للإقرار.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <!-- فئة الموردين والمستحقات -->
+                <div class="report-card">
+                    <div class="report-icon icon-warning"><i class="fa-solid fa-truck-field"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Aging Payables">أعمار مستحقات الموردين (Aging Payables)</h4>
+                        <p data-en="Tracking and detailing amounts due to suppliers and their payment dates, segmented by delay periods.">متابعة وتفصيل المبالغ المستحقة للموردين ومواعيد سدادها مقسمة بحسب فترات التأخير.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+                <!-- فئة تقارير الفروع  التكلفة -->
+                <div class="report-card">
+                    <div class="report-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Income Statement by Branch">قائمة الدخل حسب الفروع (Income Statement by Branch)</h4>
+                        <p data-en="Comparing each branch's profitability separately and identifying revenues and expenses for each location.">مقارنة ربحية كل فرع على حدة وتحديد الإيرادات والمصروفات الخاصة بكل موقع.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+                <!-- فئة تقارير مراكز التكلفة -->
+
+                <div class="report-card">
+                    <div class="report-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                    <div class="report-info">
+                        <h4 data-en="Cost Center Expenses & Profit Analysis (Cost Center Analysis)">تحليل مصاريف وأرباح مراكز التكلفة (Cost Center Analysis)</h4>
+                        <p data-en="Tracing and detailing costs and revenues for each project, department, or specific cost center within the activity.">تتبع وتقطير التكاليف والإيرادات لكل مشروع، قسم، أو مركز تكلفة محدد داخل النشاط.</p>
+                    </div>
+                    <div class="report-actions">
+                        <button class="btn-action-sm" title="معاينة"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-export-sm" title="تصدير Excel"><i
+                                class="fa-solid fa-file-excel"></i></button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

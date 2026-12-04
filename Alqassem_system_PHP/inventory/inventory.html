@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة وتحليل المخزون</title>
+    <!-- استدعاء خط Cairo وأيقونات FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="inventory.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        <div class="dashboard-container">
+
+            <!-- 1. هيدر الصفحة وأزرار الإجراءات السريعة -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-boxes-stacked"></i> <span id="inv-title">إدارة وتحليل المخزون</span></h2>
+                    <p id="inv-subtitle">متابعة حركة الكميات، التقييم المالي، الجرد الدوري، ونقاط إعادة الطلب</p>
+                </div>
+                <div class="filter-controls">
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> <span id="inv-btn-add">إضافة صنف جديد</span></button>
+                    <button class="btn-action"><i class="fa-solid fa-arrow-right-arrow-left"></i> <span id="inv-btn-transfer">تحويل مخزني</span></button>
+                    <button class="btn-action"><i class="fa-solid fa-clipboard-check"></i> <span id="inv-btn-adjust">تسوية جرد</span></button>
+                    <button class="btn-action btn-import"><i class="fa-solid fa-file-import"></i> <span id="inv-btn-import">استيراد أصناف</span></button>
+                    <button class="btn-export"><i class="fa-solid fa-file-excel"></i> <span id="inv-btn-export">تصدير</span></button>
+                </div>
+            </header>
+
+            <!-- 2. كروت المؤشرات السريعة (KPIs) الخاصة بالمخزون -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title" id="inv-kpi1-title">القيمة المالية الكلية للمخزون</span>
+                    <div class="kpi-value">SR 3,250,000</div>
+                    <span class="badge neutral" id="inv-kpi1-badge">تقييم: المتوسط المرجح</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="inv-kpi2-title">إجمالي عدد الأصناف (SKUs)</span>
+                    <div class="kpi-value">1,420 <span data-en="items">صنف</span></div>
+                    <span class="badge positive" id="inv-kpi2-badge">موزعة على 4 مخازن</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="inv-kpi3-title">معدل دوران المخزون</span>
+                    <div class="kpi-value">4.8 <span data-en="times / year">مرة / سنة</span></div>
+                    <span class="badge positive" id="inv-kpi3-badge">أعلى من متوسط القطاع (4.0)</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="inv-kpi4-title">تنبيهات الأصناف والركود</span>
+                    <div class="kpi-value">18 <span data-en="items">صنفًا</span></div>
+                    <span class="badge negative" id="inv-kpi4-badge">12 وصل لنقطة الطلب | 6 راكد</span>
+                </div>
+            </section>
+
+            <!-- 3. شريط الفلترة المتقدم والبحث في المخزون -->
+            <section class="filter-section">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="بحث باسم الصنف، الباركود (SKU)، أو السيريال..."
+                        class="search-input" data-en-ph="Search by item name, barcode (SKU), or serial...">
+                </div>
+                <div class="filter-dropdowns">
+                    <select class="select-input">
+                        <option value="" id="inv-wh-all">جميع المخازن</option>
+                        <option data-en="Main Warehouse">المخزن الرئيسي</option>
+                        <option data-en="Defects &amp; Warranty Store">مخزن التوالف والضمان</option>
+                        <option data-en="Jeddah Branch">فرع جدة</option>
+                    </select>
+                    <select class="select-input">
+                        <option value="" id="inv-cat-all">جميع الفئات (Categories)</option>
+                        <option data-en="Electronics">إلكترونيات</option>
+                        <option data-en="Spare Parts">قطع غيار</option>
+                        <option data-en="Raw Materials">مواد خام</option>
+                    </select>
+                    <select class="select-input">
+                        <option value="" id="inv-abc-all">تحليل ABC</option>
+                        <option data-en="Class A (High Value)">الفئة A (عالية القيمة)</option>
+                        <option data-en="Class B (Medium Value)">الفئة B (متوسطة القيمة)</option>
+                        <option data-en="Class C (Low Value)">الفئة C (منخفضة القيمة)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- 4. جدول إدارة الأصناف والمخزون المتقدم -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-list-check"></i> <span id="inv-table-title">جدول حالة الأصناف والرقابة على المخزون</span></h3>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th id="inv-th-sku">كود الصنف (SKU/Barcode)</th>
+                                <th id="inv-th-name">اسم الصنف والفئة</th>
+                                <th id="inv-th-loc">المستودع / الرف</th>
+                                <th id="inv-th-stock">المخزون الحالي / الوحدة</th>
+                                <th id="inv-th-rop">حد الأمان / ROP</th>
+                                <th id="inv-th-cost">متوسط التكلفة / الإجمالي</th>
+                                <th id="inv-th-abc">تصنيف ABC</th>
+                                <th id="inv-th-status">حالة المخزون</th>
+                                <th id="inv-th-actions">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- صنف سليم ومستقر -->
+                            <tr>
+                                <td><code>SKU-10029</code></td>
+                                <td>
+                                    <strong>شاشة شاشات LG 55 بوصة</strong>
+                                    <div class="sub-text">إلكترونيات | دفعة: Batch-2026</div>
+                                </td>
+                                <td>المخزن الرئيسي <span class="loc-tag">A-12-04</span></td>
+                                <td><strong>150</strong> <span data-en="Cartons">كرتونة</span></td>
+                                <td>30 / 50 <span data-en="Cartons">كرتونة</span></td>
+                                <td>SR 1,200 | <span class="text-dark font-bold">SR 180,000</span></td>
+                                <td><span class="tag tag-abc-a" data-en="Class A">الفئة A</span></td>
+                                <td><span class="tag tag-success" data-en="In Stock 🟢">متوفر بكثرة 🟢</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn-icon" title="كارت الصنف"><i
+                                                class="fa-solid fa-eye"></i></button>
+                                        <button class="btn-icon" title="تعديل"><i
+                                                class="fa-solid fa-pen-to-square"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- صنف وصل لنقطة إعادة الطلب -->
+                            <tr class="status-warning">
+                                <td><code>SKU-88401</code></td>
+                                <td>
+                                    <strong>محول كهربائي 220V</strong>
+                                    <div class="sub-text">قطع غيار | Serial Enabled</div>
+                                </td>
+                                <td>فرع جدة <span class="loc-tag">B-02-01</span></td>
+                                <td><strong class="text-warning">12</strong> <span data-en="Pieces">قطعة</span></td>
+                                <td>10 / 25 <span data-en="Pieces">قطعة</span></td>
+                                <td>SR 450 | <span class="text-dark font-bold">SR 5,400</span></td>
+                                <td><span class="tag tag-abc-b" data-en="Class B">الفئة B</span></td>
+                                <td><span class="tag tag-warning" data-en="Reorder 🟡">إعادة طلب 🟡</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn-icon text-primary" title="إنشاء أمر شراء تلقائي"><i
+                                                class="fa-solid fa-cart-plus"></i></button>
+                                        <button class="btn-icon" title="كارت الصنف"><i
+                                                class="fa-solid fa-eye"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- صنف به نقص/نفاد وسحب بسالب ممنوع -->
+                            <tr class="status-fail">
+                                <td><code>SKU-30912</code></td>
+                                <td>
+                                    <strong>زيت حرك 5W30</strong>
+                                    <div class="sub-text">زيوت ومحركات | انتهاء: 12/2026</div>
+                                </td>
+                                <td>المخزن الرئيسي <span class="loc-tag">C-01-10</span></td>
+                                <td><strong class="text-danger">0</strong> <span data-en="Gallons">جالون</span></td>
+                                <td>15 / 40 <span data-en="Gallons">جالون</span></td>
+                                <td>SR 85 | <span class="text-dark font-bold">SR 0</span></td>
+                                <td><span class="tag tag-abc-c" data-en="Class C">الفئة C</span></td>
+                                <td><span class="tag tag-danger" data-en="Out of Stock 🔴">منتهي (Out of Stock) 🔴</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="btn-icon text-danger" title="طلب شراء عاجل"><i
+                                                class="fa-solid fa-truck-ramp-box"></i></button>
+                                        <button class="btn-icon" title="كارت الصنف"><i
+                                                class="fa-solid fa-eye"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. قسم الركود والتوصيات الذكية للمخزون -->
+            <section class="insights-card">
+                <div class="insights-header">
+                    <i class="fa-solid fa-brain"></i>
+                    <h4 id="inv-insights-title">تحليلات الذكاء المالي وتوصيات المخزون</h4>
+                </div>
+                <ul class="insights-list">
+                    <li><strong>ركود مخزني (Slow-Moving):</strong> يوجد <strong>6 أصناف</strong> من الفئة B لم تسجل أي
+                        حركة مبيعات أو صرف منذ أكثر من 90 يوماً بقيمة مجمّدة قدرها <strong>SR 45,000</strong>. يوصى بعمل
+                        عروض تصفية.</li>
+                    <li><strong>أمان المخزون (Safety Stock):</strong> بناءً على معدل الصرف اليومي، يُتوقع نفاد صنف (محول
+                        كهربائي) خلال <strong>4 أيام</strong>، يتطلب النظام إطلاق أمر شراء فوراً.</li>
+                    <li><strong>سياسة التقييم:</strong> يتم احتساب التكلفة وفقاً لـ <strong>المتوسط المرجح (Weighted
+                            Average)</strong>، توجد 3 أصناف تختلف أسعار توريدها بنسبة +15% عن المتوسط الحالي.</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأرباح والتكاليف والتحليل التنافسي</title>
+    <!-- استدعاء خط Cairo وأيقونات FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- ربط ملف CSS الخارجي -->
+    <link rel="stylesheet" href="profit-cost.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        <div class="dashboard-container">
+
+            <!-- 1. شريط تصفية واختيار القطاع -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-chart-line"></i> <span id="prof-title">التحليل المالي ومقارنة السوق</span></h2>
+                    <p id="prof-subtitle">تحليل الأداء المالي المباشر ومقارنته بمتوسط القطاع الصناعي</p>
+                </div>
+                <div class="filter-controls">
+                    <select class="select-input">
+                        <option data-en="Retail Sector - General Trade">قطاع التجزئة - تجارة عامة</option>
+                        <option data-en="Food & Beverage Sector">قطاع المواد الغذائية</option>
+                        <option data-en="Clothing & Textiles Sector">قطاع الملابس والمنسوجات</option>
+                    </select>
+                    <select class="select-input">
+                        <option data-en="Current Quarter (Q3)">الربع الحالي (Q3)</option>
+                        <option data-en="Full Fiscal Year">السنة المالية كاملة</option>
+                    </select>
+                    <button class="btn-export"><i class="fa-solid fa-file-excel"></i> <span id="prof-btn-export">تصدير</span></button>
+                </div>
+            </header>
+
+            <!-- 2. كروت المؤشرات السريعة (KPIs) -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title" id="prof-kpi1-title">إجمالي المبيعات</span>
+                    <div class="kpi-value">ج.م 1,450,000</div>
+                    <span class="badge positive"><i class="fa-solid fa-arrow-up"></i> <span id="prof-kpi1-badge">+12% عن الفترة السابقة</span></span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="prof-kpi2-title">تكلفة البضاعة المباعة (COGS)</span>
+                    <div class="kpi-value">ج.م 942,500</div>
+                    <span class="badge neutral" id="prof-kpi2-badge">65% من الإيراد</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="prof-kpi3-title">مجمل الربح (Gross Profit)</span>
+                    <div class="kpi-value">ج.م 507,500</div>
+                    <span class="badge positive" id="prof-kpi3-badge">هامش 35%</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="prof-kpi4-title">صافي الربح النهائي</span>
+                    <div class="kpi-value">ج.م 174,000</div>
+                    <span class="badge negative" id="prof-kpi4-badge">هامش 12% (متوسط القطاع 15%)</span>
+                </div>
+            </section>
+
+            <!-- 3. جدول المقارنة ونقاط الضعف -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-triangle-exclamation text-warning"></i> <span id="prof-table-title">مقارنة الأداء بمتوسط القطاع ونقاط الضعف</span></h3>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th id="prof-th1">المؤشر المالي / بند التكلفة</th>
+                                <th id="prof-th2">أداء النشاط الحالي</th>
+                                <th id="prof-th3">متوسط القطاع (Benchmark)</th>
+                                <th id="prof-th4">الانحراف</th>
+                                <th id="prof-th5">حالة الأداء</th>
+                                <th id="prof-th6">نقطة الضعف والتشخيص</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="status-pass">
+                                <td><strong data-en="Gross Profit Margin">هامش مجمل الربح</strong></td>
+                                <td>35%</td>
+                                <td>28%</td>
+                                <td class="text-success">+7%</td>
+                                <td><span class="tag tag-success" data-en="Excellent 🟢">ممتاز 🟢</span></td>
+                                <td data-en="Strength in product pricing or purchasing policy.">قوة في تسعير المنتجات أو سياسة الشراء.</td>
+                            </tr>
+                            <tr class="status-fail">
+                                <td><strong data-en="Wages-to-Revenue Ratio">نسبة الأجور للإيراد</strong></td>
+                                <td>18%</td>
+                                <td>12%</td>
+                                <td class="text-danger">+6%</td>
+                                <td><span class="tag tag-danger" data-en="High Deficiency 🔴">خلل مرتفع 🔴</span></td>
+                                <td data-en="Staff bloat or low employee productivity.">تضخم في الكادر أو انخفاض إنتاجية الموظفين.</td>
+                            </tr>
+                            <tr class="status-warning">
+                                <td><strong data-en="Debt Collection Cycle">دورة تحصيل الديون</strong></td>
+                                <td data-en="45 days">45 يوم</td>
+                                <td data-en="30 days">30 يوم</td>
+                                <td class="text-warning" data-en="+15 days">+15 يوم</td>
+                                <td><span class="tag tag-warning" data-en="Slow 🟡">بطيء 🟡</span></td>
+                                <td data-en="Cash flow delay that may cause a short-term obligations shortfall.">تأخر سيولة قد يسبب عجز في الالتزامات القصيرة.</td>
+                            </tr>
+                            <tr class="status-fail">
+                                <td><strong data-en="Inventory Turnover Rate">معدل دوران المخزون</strong></td>
+                                <td data-en="2.5 times/year">2.5 مرة/سنة</td>
+                                <td data-en="5 times/year">5 مرات/سنة</td>
+                                <td class="text-danger" data-en="-2.5 times">-2.5 مرة</td>
+                                <td><span class="tag tag-danger" data-en="Stagnation Risk 🔴">خطر ركود 🔴</span></td>
+                                <td data-en="Accumulation of stagnant or slow-moving items in the warehouse.">تكدس أصناف راكدة أو بطيئة الحركة بالمخزن.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. التوصيات الآلية الذكية -->
+            <section class="insights-card">
+                <div class="insights-header">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h4 id="prof-insights-title">توصيات النظام الآلية لتحسين الربحية وتقليل المخاطر</h4>
+                </div>
+                <ul class="insights-list">
+                    <li><strong>ضبط بند الأجور:</strong> يتطلب الوصول لمعيار القطاع تخفيض تكلفة الأجور المباشرة أو زيادة
+                        المبيعات بمقدار <strong>85,000 جنيه</strong> بدون زيادة موظفين.</li>
+                    <li><strong>تصفية المخزون:</strong> يوصى بعمل عروض تصفية فورية على الأصناف التي لم تتحرك منذ 90
+                        يوماً لتسريع معدل الدوران وتوفير سيولة.</li>
+                    <li><strong>تحصيل الائتمان:</strong> تفعيل تنبيهات التحصيل التلقائية تقليل فترة الائتمان إلى 30
+                        يوماً يضخ سيولة فورية تقدر بـ <strong>120,000 جنيه</strong>.</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

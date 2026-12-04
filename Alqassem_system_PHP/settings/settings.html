@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات العامة وبيانات المستخدم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="settings.css">
+    <script src="../lang.js" defer></script>
+</head>
+<body>
+
+    <main class="main-content">
+
+    <div class="dashboard-container">
+        
+        <!-- 1. هيدر الصفحة وأزرار الحفظ -->
+        <header class="page-header">
+            <div class="header-title">
+                <h2><i class="fa-solid fa-gear"></i> <span id="set-title">الإعدادات العامة والحساب</span></h2>
+                <p id="set-subtitle">إدارة بيانات المؤسسة، ملف المستخدم الشخصي، الصلاحيات، وإعدادات النظام المحاسبي</p>
+            </div>
+            <div class="filter-controls">
+                <button class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> <span id="set-btn-save">حفظ التغييرات</span></button>
+                <button class="btn-action"><i class="fa-solid fa-rotate-left"></i> <span id="set-btn-cancel">إلغاء</span></button>
+            </div>
+        </header>
+
+        <!-- 2. التبويبات الرئيسية للإعدادات (Tabs) -->
+        <div class="budget-tabs">
+            <button class="tab-btn active"><i class="fa-solid fa-building"></i> <span id="set-tab1">بيانات الشركة والعملة</span></button>
+            <button class="tab-btn"><i class="fa-solid fa-user-gear"></i> <span id="set-tab2">الملف الشخصي والأمان</span></button>
+            <button class="tab-btn"><i class="fa-solid fa-sliders"></i> <span id="set-tab3">خيارات النظام والمخزون</span></button>
+            <button class="tab-btn"><i class="fa-solid fa-shield-halved"></i> <span id="set-tab4">المستخدمون والصلاحيات</span></button>
+        </div>
+
+        <!-- 3. الجزء الأول: بيانات المؤسسة والمنشأة -->
+        <section class="form-section">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-city"></i> <span id="set-sec1-title">البيانات الأساسية للمؤسسة / الشركة</span></h3>
+            </div>
+            
+            <form class="setup-form">
+                <div class="company-logo-uploader">
+                    <div class="logo-preview">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div class="logo-actions">
+                        <h4 id="set-logo-title">شعار المؤسسة (Logo)</h4>
+                        <p id="set-logo-sub">يظهر في الفواتير والتقارير المطبوعة (PNG أو JPG)</p>
+                        <input type="file" id="company-logo" class="file-input">
+                        <label for="company-logo" class="upload-btn"><i class="fa-solid fa-upload"></i> <span id="set-btn-upload">رفع شعار جديد</span></label>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-org-ar">اسم المنشأة بالعربية *</label>
+                        <input type="text" class="search-input" value="مؤسسة القاسم للتجارة" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-org-en">اسم المنشأة بالإنجليزية</label>
+                        <input type="text" class="search-input" value="Al-Qassem Trading Est.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-vat">الرقم الضريبي (VAT Number) *</label>
+                        <input type="text" class="search-input" value="310123456700003" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-cr">السجل التجاري (CR)</label>
+                        <input type="text" class="search-input" value="1010998877">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-currency">العملة الأساسية للنظام</label>
+                        <select class="select-input width-100">
+                            <option value="SAR" selected data-en="Saudi Riyal (SR)">ريال سعودي (SR)</option>
+                            <option value="EGP" data-en="Egyptian Pound (EGP)">جنية مصري (EGP)</option>
+                            <option value="USD" data-en="US Dollar ($)">دولار أمريكي ($)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-tax">النسبة الأساسية لضريبة القيمة المضافة (%)</label>
+                        <input type="number" class="search-input" value="15">
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- 4. الجزء الثاني: بيانات المستخدم والحساب الشخصي -->
+        <section class="form-section">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-user-circle"></i> <span id="set-sec2-title">بيانات حساب الحساب والمسؤول الحالي</span></h3>
+            </div>
+
+            <form class="setup-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-name">اسم المستخدم الكامل *</label>
+                        <input type="text" class="search-input" value="أحمد المحاسب (المدير المالي)" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-email">البريد الإلكتروني *</label>
+                        <input type="email" class="search-input" value="ahmed@alqassem.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-phone">رقم الجوال</label>
+                        <input type="text" class="search-input" value="+966 50 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="set-lbl-role">الدور الوظيفي / الصلاحية</label>
+                        <input type="text" class="search-input" value="مدير نظام (Admin)" disabled readonly>
+                    </div>
+                </div>
+
+                <div class="password-change-box">
+                    <h4 class="sub-header"><i class="fa-solid fa-key"></i> <span id="set-password-title">تغيير كلمة المرور</span></h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" id="set-lbl-pass-current">كلمة المرور الحالية</label>
+                            <input type="password" class="search-input" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" id="set-lbl-pass-new">كلمة المرور الجديدة</label>
+                            <input type="password" class="search-input" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" id="set-lbl-pass-confirm">تأكيد كلمة المرور الجديدة</label>
+                            <input type="password" class="search-input" placeholder="••••••••">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- 5. مفاتيح التحكّم والرقابة في خيارات النظام (Switches) -->
+        <section class="content-section">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-toggle-on"></i> <span id="set-sec3-title">خيارات الضبط المحاسبي والرقابة التشغيلية</span></h3>
+            </div>
+
+            <div class="settings-switches-grid">
+                <div class="switch-item">
+                    <div class="switch-info">
+                        <strong data-en="Prevent negative stock sales/withdrawals">منع البيع/السحب بالسالب في المخزون</strong>
+                        <p data-en="Block sales invoices or issue orders if the available quantity is insufficient.">حظر إصدار فواتير المبيعات أو أوامر الصرف إذا كانت الكمية المتوفرة غير كافية.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="switch-item">
+                    <div class="switch-info">
+                        <strong data-en="Require cost center selection">إجبار تحديد مركز التكلفة</strong>
+                        <p data-en="Do not allow saving any journal entry or payment voucher without linking it to a sub cost center.">عدم السماح بحفظ أي قيد يومية أو سند صرف بدون ربطه بمركز تكلفة فرعي.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="switch-item">
+                    <div class="switch-info">
+                        <strong data-en="Instant email notifications">التنبيهات البريدية الفورية</strong>
+                        <p data-en="Send an instant email to the financial manager when entries above 50,000 SAR are posted.">إرسال بريد إلكتروني فوري للمدير المالي عند ترحيل قيود بقيم أعلى من 50,000 ريال.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    </main>
+
+</body>
+</html>

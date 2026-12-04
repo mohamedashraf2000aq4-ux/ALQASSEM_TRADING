@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الحسابات العامة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="accounts.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+    <main class="main-content">
+
+        <div class="dashboard-container">
+
+            <!-- 1. الهيدر والإجراءات العامة -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-vault"></i> <span id="acc-title">إدارة الحسابات والعمليات المالية</span></h2>
+                    <p id="acc-subtitle">شجرة الحسابات، قيود اليومية، الأصول الثابتة والإهلاكات، ومسير المرتبات</p>
+                </div>
+
+
+                <!--ازرار الإضافة -->
+                <div class="filter-controls">
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> <span id="acc-btn-entry">إضافة قيد يومية</span></button>
+                    <button class="btn-action"><i class="fa-solid fa-diagram-project"></i> <span id="acc-btn-account">حساب جديد</span></button>
+                    <button class="btn-action"><i class="fa-solid fa-calculator"></i> <span id="acc-btn-depreciate">تشغيل الإهلاكات</span></button>
+                    <button class="btn-export"><i class="fa-solid fa-file-excel"></i> <span id="acc-btn-export">تصدير الدفاتر</span></button>
+                </div>
+
+            </header>
+
+
+
+            <!-- 2. كروت المؤشرات المالية العامة (KPIs) -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title" id="acc-kpi1-title">إجمالي قيود الشهر الحالي</span>
+                    <div class="kpi-value">342 <span data-en="entries">قيداً</span></div>
+                    <span class="badge positive" id="acc-kpi1-badge">متزنة بالكامل 100%</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="acc-kpi2-title">صافي قيمة الأصول الثابتة</span>
+                    <div class="kpi-value">ج.م 1,850,000</div>
+                    <span class="badge neutral" id="acc-kpi2-badge">إهلاك الشهر: ج.م 24,500</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="acc-kpi3-title">مسير مرتبات الشهر الحالي</span>
+                    <div class="kpi-value">ج.م 185,000</div>
+                    <span class="badge positive" id="acc-kpi3-badge">جاهز للصرف (28 موظفاً)</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="acc-kpi4-title">حسابات شجرة COA النشطة</span>
+                    <div class="kpi-value">124 <span data-en="accounts">حساباً</span></div>
+                    <span class="badge neutral" id="acc-kpi4-badge">محدثة حتى اليوم</span>
+                </div>
+            </section>
+
+
+            <!-- أدوات الفلترة والتاريخ -->
+            <div class="filter-controls">
+                <!-- الفلتر الزمني السريع -->
+                <select class="select-input">
+                    <option value="this-month" data-en="This Month">الشهر الحالي</option>
+                    <option value="today" data-en="Today">اليوم</option>
+                    <option value="last-month" data-en="Last Month">الشهر السابق</option>
+                    <option value="q3" data-en="Third Quarter (Q3)">الربع الثالث (Q3)</option>
+                    <option value="custom" data-en="Custom (Select Period)">مخصص (حدد الفترة)</option>
+                </select>
+
+                <!-- حقول اختيار التاريخ (من / إلى) -->
+                <div class="date-range-picker">
+                    <div class="date-input-group">
+                        <span class="date-label" id="acc-date-from">من:</span>
+                        <input type="date" class="date-input" value="2026-08-01">
+                    </div>
+                    <div class="date-input-group">
+                        <span class="date-label" id="acc-date-to">إلى:</span>
+                        <input type="date" class="date-input" value="2026-08-28">
+                    </div>
+                </div>
+
+            
+            </div>
+
+
+
+
+            <!-- 3. التبويبات الرئيسية لتنفيذ طلبات الصفحة (Tabs) -->
+            <div class="budget-tabs">
+                <button class="tab-btn active"><i class="fa-solid fa-sitemap"></i> <span id="acc-tab1">شجرة الحسابات (COA)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-book"></i> <span id="acc-tab2">قيود اليومية (Journal Entries)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-building-user"></i> <span id="acc-tab3">الأصول الثابتة والإهلاك</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-users-gear"></i> <span id="acc-tab4">المرتبات والأجور (Payroll)</span></button>
+            </div>
+
+            <!-- 4. محتوى الحسابات (عرض قيود اليومية كمثال رئيسي) -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-list-check"></i> <span id="acc-table-title">دفتر قيود اليومية المعتمدة</span></h3>
+                    <span class="badge neutral" id="acc-table-badge">ميزان المراجعة متزن</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th id="acc-th-no">رقم القيد</th>
+                                <th id="acc-th-date">التاريخ</th>
+                                <th id="acc-th-desc">البيان / الشرح</th>
+                                <th id="acc-th-debit">الحساب المادين (Debit)</th>
+                                <th id="acc-th-credit">الحساب الدائن (Credit)</th>
+                                <th id="acc-th-amount">المبلغ الإجمالي</th>
+                                <th id="acc-th-status">الحالة</th>
+                                <th id="acc-th-owner">المسؤول</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>JV-2026-089</code></td>
+                                <td>2026-08-28</td>
+                                <td>إثبات استحقاق رواتب شهر أغسطس 2026</td>
+                                <td>حـ/ مصاريف الأجور والرواتب</td>
+                                <td>حـ/ الأجور المستحقة للدفع</td>
+                                <td class="font-bold">ج.م 185,000</td>
+                                <td><span class="tag tag-success" data-en="Rolled & Linked 🟢">رحّل وربط 🟢</span></td>
+                                <td>أحمد المحاسب</td>
+                            </tr>
+                            <tr>
+                                <td><code>JV-2026-088</code></td>
+                                <td>2026-08-27</td>
+                                <td>قيد إهلاك أجهزة ومعدات شهري</td>
+                                <td>حـ/ مصروف إهلاك الأصول</td>
+                                <td>حـ/ مجمع إهلاك الأجهزة</td>
+                                <td class="font-bold">ج.م 12,400</td>
+                                <td><span class="tag tag-success" data-en="Auto-Posted 🟢">مرحّل تلقائي 🟢</span></td>
+                                <td>النظام الآلي</td>
+                            </tr>
+                            <tr class="status-warning">
+                                <td><code>JV-2026-087</code></td>
+                                <td>2026-08-25</td>
+                                <td>صيانة وتحديث السيرفرات الرئيسية</td>
+                                <td>حـ/ مصاريف صيانة وتقنية</td>
+                                <td>حـ/ البنك الأهلي الجاري</td>
+                                <td class="font-bold">ج.م 8,500</td>
+                                <td><span class="tag tag-warning" data-en="Under Review 🟡">قيد مراجعة 🟡</span></td>
+                                <td>سارة على</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. قسم الرقابة والتنبيهات الحسابية -->
+            <section class="insights-card">
+                <div class="insights-header">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4 id="acc-insights-title">الرقابة المالية والتدقيق المحاسبي</h4>
+                </div>
+                <ul class="insights-list">
+                    <li><strong>شجرة الحسابات:</strong> تم تحديث حساب الأصول المتداولة بنجاح وربط كافة الخزائن الفرعية
+                        بشجرة الحسابات.</li>
+                    <li><strong>الأصول الثابتة:</strong> يوصى بتشغيل قيد الإهلاك الدوري قبل نهاية الشهر الحالي لتسوية
+                        حساب مجمع الإهلاك.</li>
+                    <li><strong>مسير المرتبات:</strong> تم مطابقة إجمالي كشف الرواتب مع السجلات الضريبية والاستقطاعات
+                        بنجاح.</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

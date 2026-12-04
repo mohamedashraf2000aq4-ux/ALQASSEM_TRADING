@@ -1,0 +1,353 @@
+/* ===================================================
+   استيراد الخط وتأكيد المتغيرات الرئيسية (:root)
+   =================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #1d7cd6;       /* اللون الأساسي للموقع */
+    --secondary-color: #1b3c6e;     /* اللون الثانوي */
+    --success-color: #1d7cd6;       /* لون حالة النجاح الرئيسي */
+    --success-bg: #e0f2fe;          /* خلفية الشارات الخضراء */
+    --success-text: #1b3c6e;        /* نص الشارات الخضراء */
+    --warning-bg: #fef9c3;          /* خلفية الشارات الصفراء */
+    --warning-text: #a16207;        /* نص الشارات الصفراء */
+    --danger-color: #e74c3c;        /* لون الحالات التحذيرية */
+    --danger-bg: #fee2e2;           /* خلفية الشارات الحمراء */
+    --danger-text: #991b1b;         /* نص الشارات الحمراء */
+    --bg-color: #f4f7fe;            /* لون الخلفية العامة للصفحة */
+    --card-bg: #ffffff;            /* لون خلفية الكروت والجداول */
+    --table-header-bg: #fafbfc;     /* لون خلفية رؤوس الجداول */
+    --action-btn-bg: #f1f5f9;       /* لون خلفية أزرار الإجراءات */
+    --action-btn-hover: #e2e8f0;    /* لون خلفية الأزرار عند التأشير */
+    --text-color: #0D1424;          /* لون النص الداكن الأساسي */
+    --text-dark: #1a252f;           /* لون النص شديد الدكنة */
+    --text-muted: #7f8c8d;          /* لون النصوص الرمادية/الفرعية */
+    --text-white: #ffffff;          /* لون النصوص البيضاء */
+    --border-color: #e9edf7;        /* لون الحدود الفاصلة الأساسي */
+    --border-light: #edf2f7;        /* لون الحدود الفاصلة الخفيفة */
+    --border-input: #dcdfe6;        /* لون حدود المدخلات والقوائم */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);           /* الظل الخفيف للبطاقات */
+}
+
+/* ===================================================
+   1. الإعدادات العامة والحاوية المفتوحة (Full Width)
+   =================================================== */
+* {
+    margin: 0;                          /* تصفير الهوامش الخارجية الافتراضية */
+    padding: 0;                         /* تصفير الهوامش الداخلية الافتراضية */
+    box-sizing: border-box;             /* إدراج الحدود والهوامش ضمن الحجم الكلي للعنصر */
+    font-family: 'Cairo', sans-serif;   /* تطبيق خط Cairo على جميع العناصر */
+}
+
+.main-content {
+     margin-right: 260px; /* دفع المحتوى يسار القائمة الثابتة */
+    flex: 1;
+    min-width: 0;
+    padding: 20px; /* يمكنك تقليلها إلى 20px لتوفير مساحة أوسع */
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 260px); /* تقليل عرض المحتوى بمقدار عرض القائمة لكي لا يرحل للشمال */
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* دعم اتجاه اللغة الإنجليزية LTR */
+html[dir="ltr"] .main-content {
+    margin-right: 0;                    /* تصفير الإزاحة اليمنى */
+    margin-left: 260px;                 /* ترك مسافة القائمة على اليسار */
+    width: calc(100% - 260px);          /* تصغير العرض بقدر مساحة القائمة */
+    text-align: left;                   /* محاذاة النص لليسار */
+}
+
+.dashboard-container {
+    width: 100%;             /* ملء كامل المساحة المتاحة أفقياً بدون حدود max-width */
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;   /* ترتيب العناصر رأسياً */
+    gap: 20px;
+}
+
+/* ===================================================
+   2. هيدر الصفحة والتحكم (Header Controls)
+   =================================================== */
+.page-header {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;    /* توزيع العنوان والأزرار على الطرفين */
+    align-items: center;
+    box-shadow: var(--shadow-card);
+}
+
+.header-title h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-title p {
+    margin: 5px 0 0 0;
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-action {
+    background-color: var(--action-btn-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ===================================================
+   3. التبويبات (Tabs Layout)
+   =================================================== */
+.budget-tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    border-color: var(--primary-color);
+}
+
+/* ===================================================
+   4. النماذج والحقول (Forms & Layout)
+   =================================================== */
+.form-section, .content-section {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.section-header h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.company-logo-uploader {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.logo-preview {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    border: 2px dashed var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: var(--primary-color);
+}
+
+.logo-actions h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.logo-actions p {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.file-input {
+    display: none;
+}
+
+.upload-btn {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.search-input, .select-input {
+    padding: 9px 12px;
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.search-input:focus, .select-input:focus {
+    border-color: var(--primary-color);
+}
+
+.width-100 {
+    width: 100%;
+}
+
+.password-change-box {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-light);
+}
+
+.sub-header {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--primary-color);
+}
+
+/* ===================================================
+   5. مفاتيح التحكم السريعة (Toggle Switches)
+   =================================================== */
+.settings-switches-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.switch-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.switch-info strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.switch-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* تصميم مفتاح Switch تفاعلي */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}

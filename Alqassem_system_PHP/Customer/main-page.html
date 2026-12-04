@@ -1,0 +1,285 @@
+<!DOCTYPE html> 
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاسم للتجارة</title>
+    <!--ربط مع Css-->
+    <link rel="stylesheet" href="main-page.css">
+    <!--ربط مع جافا اسكريبت لتغيير  من العربية للانجليزية-->
+    <!-- <script src="..//Login_screen_TR/script.js" defer></script> -->
+    <!--رابط استدعاء ايقونات-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!--ربط صفحة JS -->
+    <script src="add-cust.js"></script>
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!--المحتوى الرئيسي للصفحة -->
+        <main class="main-content">
+
+
+            <header class="top-header">
+
+                <div class="header-main">
+                    <!-- عنوان الصفحة والصنع -->
+                    <div class="title-section">
+                        <h1><i class="fa-solid fa-users"></i> <span id="cust-title">إدارة العملاء</span></h1>
+                        <p id="cust-subtitle">عرض وتحليل أرصدة العملاء وسجل المبيعات المستحقة</p>
+                    </div>
+
+                    <!-- زر إضافة عميل جديد -->
+                    <button onclick="openCustomerModal()" type="button" class="btn-add" id="openModalBtn">
+                        <i class="fa-solid fa-plus"></i> <span id="cust-btn-add">إضافة عميل جديد</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- كروت الإحصائيات الأربعة -->
+            <section class="stats-cards">
+                <!-- كارت إجمالي العملاء -->
+                <div class="card">
+                    <span class="card-title" id="cust-stat-total">إجمالي العملاء</span>
+                    <div class="card-value"> <small data-en="customers">عميل</small></div>
+                </div>
+
+                <!-- كارت إجمالي مبيعات العملاء -->
+                <div class="card">
+                    <span class="card-title" id="cust-stat-sales">إجمالي مبيعات العملاء</span>
+                    <div class="card-value">SR </div>
+                </div>
+
+                <!-- كارت الديون المستحقة -->
+                <div class="card">
+                    <span class="card-title" id="cust-stat-debts">الديون المستحقة (لصالحنا)</span>
+                    <div class="card-value text-red">SR </div>
+                </div>
+
+                <!-- كارت العملاء النشطة -->
+                <div class="card">
+                    <span class="card-title" id="cust-stat-active">العملاء النشطة</span>
+                    <div class="card-value"> <small data-en="customers">عميل</small></div>
+                </div>
+            </section>
+
+            <!-- شريط البحث والتصفية -->
+            <section class="filter-section">
+                <!-- القائمة المنسدلة لتصفية الحالات -->
+                <select class="status-select">
+                    <option value="" id="cust-filter-all">جميع الحالات</option>
+                    <option value="due" id="cust-filter-due">مستحق السداد</option>
+                    <option value="completed" id="cust-filter-completed">مكتمل السداد</option>
+                    <option value="completed" id="cust-filter-partial">مسدد جزئي</option>
+                    <option value="completed" id="cust-filter-draft">مسودة </option>
+                </select>
+
+                <!-- حقل البحث -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="أبحث باسم العميل، رقم الجوال، أو السجل التجاري..." data-en-ph="Search by customer name, mobile number, or CR...">
+                </div>
+            </section>
+
+            <!-- جدول بيانات العملاء -->
+            <section class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="cust-th-name">اسم العميل</th>
+                            <th id="cust-th-mobile">رقم الجوال</th>
+                            <th id="cust-th-sales">إجمالي المبيعات</th>
+                            <th id="cust-th-balance">الرصيد المتبقي (الأجل)</th>
+                            <th id="cust-th-status">حالة الحساب</th>
+                            <th id="cust-th-actions">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        {% for customer in customers %}
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>SR </td>
+                            <td>SR </td>
+                            <td>
+                                
+                                <span class="status-badge active" data-en="Active">نشط</span>
+                                
+                                <span class="status-badge inactive" data-en="Inactive">غير نشط</span>
+                                
+                            </td>
+                            <td>
+                                <!-- أزرار الإجراءات للتحكم بالعميل مستقبلاً -->
+                                <a href="#" class="btn-action edit" data-en="Edit">تعديل</a>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px;">
+                            
+                            </td>
+                        </tr>
+                       
+                    </tbody>
+                </table>
+            </section>
+            <!------------------------------------------------
+    اضافة عميل جديد
+   ---------------------------------------------------->
+            <div id="addCustomerModal" class="modal-overlay">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="cust-modal-title">إضافة عميل جديد</h2>
+                        <button class="close-btn" onclick="closeCustomerModal()">&times;</button>
+                    </div>
+
+                    <form id="addCustomerForm"  method="post">
+                        {% csrf_token %}
+                        <div class="form-section">
+                            <label class="section-title" id="cust-sec-type">نوع العميل</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="customerType" value="commercial" checked checked
+                                        onchange="toggleTaxSection()"> <span data-en="Commercial">تجاري</span></label>
+                                <label><input type="radio" name="customerType" value="individual" checked
+                                        onchange="toggleTaxSection()"> <span data-en="Individual">فردي</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <label class="section-title" id="cust-sec-basic">البيانات الأساسية</label>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label id="cust-lbl-name">الاسم *</label>
+                                    <input type="text" required placeholder="اسم العميل أو الشركة" data-en-ph="Customer or company name">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-email">البريد الإلكتروني</label>
+                                    <input type="email" placeholder="example@domain.com">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-mobile">رقم الجوال *</label>
+                                    <input type="tel" required placeholder="05xxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section" id="taxSection">
+                            <label class="section-title" id="cust-sec-tax">البيانات الضريبية</label>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label id="cust-lbl-vat">الرقم الضريبي</label>
+                                    <input type="text" placeholder="Xxxxxxxxxxxxxxx">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-cr">السجل التجاري</label>
+                                    <input type="text" placeholder="XXxxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <label class="section-title" id="cust-sec-address">العنوان</label>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label id="cust-lbl-country">الدولة</label>
+                                    <input type="text" value="مصر">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-city">المدينة</label>
+                                    <input id="userCityDisplay" type="text" placeholder="القاهرة" data-en-ph="Cairo">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-district">الحي</label>
+                                    <input type="text" placeholder="اسم الحي" data-en-ph="District name">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-street">اسم الشارع</label>
+                                    <input type="text" placeholder="اسم الشارع" data-en-ph="Street name">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-building">رقم المبنى</label>
+                                    <input type="text" placeholder="1234">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-streetno">رقم الشارع (الفرعي)</label>
+                                    <input type="text" placeholder="5678">
+                                </div>
+                                <div class="form-group">
+                                    <label id="cust-lbl-zip">الرمز البريدي</label>
+                                    <input type="text" placeholder="12345">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-cancel" onclick=closeCustomerModal(); id="cust-btn-cancel">إلغاء</button>
+                            <button type="submit" class="btn-submit" id="cust-btn-save">حفظ العميل</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- نافذة كشف الحساب المنبثقة -->
+            <div id="statementModal" class="modal-overlay">
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="modal-header">
+                        <div>
+                            <h2 id="statementCustomerName">كشف حساب - عميل</h2>
+                            <small id="statementCustomerPhone" style="color: #6b7280;">0500000000</small>
+                        </div>
+                        <button class="close-btn" onclick="closeStatementModal()">&times;</button>
+                    </div>
+
+                    <!-- ملخص مالي سريع داخل كشف الحساب -->
+                    <div class="statement-summary">
+                        <div class="summary-box">
+                            <span id="cust-sum-sales">إجمالي المبيعات</span>
+                            <strong id="modalTotalSales">SR 0.00</strong>
+                        </div>
+                        <div class="summary-box">
+                            <span id="cust-sum-paid">إجمالي المدفوعات</span>
+                            <strong id="modalTotalPaid" style="color: #1d7cd6;">SR 0.00</strong>
+                        </div>
+                        <div class="summary-box">
+                            <span id="cust-sum-remaining">الرصيد المتبقي (الأجل)</span>
+                            <strong id="modalRemaining" style="color: #dc2626;">SR 0.00</strong>
+                        </div>
+                    </div>
+
+                    <!-- جدول الحركات المالية -->
+                    <table class="statement-table">
+                        <thead>
+                            <tr>
+                                <th id="cust-sth-date">التاريخ</th>
+                                <th id="cust-sth-type">نوع الحركة</th>
+                                <th id="cust-sth-ref">رقم مرجعي</th>
+                                <th id="cust-sth-debit">مدين (عليك)</th>
+                                <th id="cust-sth-credit">دائن (لك)</th>
+                                <th id="cust-sth-balance">الرصيد</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statementTableBody">
+                            <!-- سيتم تعبئة الحركات هنا عبر الجافاسكربت -->
+                        </tbody>
+                    </table>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" onclick="window.print()">
+                            <i class="fa-solid fa-print"></i> <span id="cust-btn-printstmt">طباعة كشف الحساب</span>
+                        </button>
+                        <button type="button" class="btn-cancel" onclick="exportStatementToExcel()">
+                            <i class="fa-solid fa-file-excel" style="color: #1d7cd6;"></i> <span id="cust-btn-excel">تصدير إكسل</span>
+                        </button>
+                        <button type="button" class="btn-submit" onclick="closeStatementModal()" id="cust-btn-close">إغلاق</button>
+                    </div>
+                </div>
+            </div>
+
+</body>
+
+</html>

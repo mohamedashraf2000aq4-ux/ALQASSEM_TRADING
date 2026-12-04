@@ -1,0 +1,887 @@
+/* استيراد خط Cairo من مكتبة خطوط جوجل */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+/* قائمة الألوان الرئيسية والمتغيرات العامة */
+:root {
+    --primary-color: #1d7cd6;      /* اللون الأساسي للموقع */
+    --secondary-color: #1b3c6e;    /* اللون الثانوي (للشارات الإيجابية أو النصوص الخضراء) */
+    --success-color: #1d7cd6;      /* لون حالة النجاح الرئيسي (الأخضر) */
+    --success-bg: #e0f2fe;         /* خلفية الشارات الخضراء (مكتمل السداد) */
+    --success-text: #1b3c6e;       /* نص الشارات الخضراء */
+    --warning-bg: #fef9c3;         /* خلفية الشارات الصفراء (مستحق السداد) */
+    --warning-text: #a16207;       /* نص الشارات الصفراء */
+    --danger-color: #e74c3c;       /* لون الحالات التحذيرية/الديون (الأحمر) */
+    --danger-bg: #fef2f2;          /* خلفية الشارات الحمراء/السلبية */
+    --danger-text: #b91c1c;        /* نص الشارات الحمراء/السلبية */
+    --bg-color: #f4f7fe;           /* لون الخلفية العامة للصفحة */
+    --sidebar-bg: #0D1424;         /* لون خلفية القائمة الجانبية الداكنة */
+    --sidebar-hover-bg: #334155;   /* لون خلفية عناصر القائمة عند مرور المؤشر عليها */
+    --card-bg: #ffffff;           /* لون خلفية الكروت والجداول */
+    --table-header-bg: #fafbfc;    /* لون خلفية رؤوس الجداول */
+    --action-btn-bg: #f1f5f9;      /* لون خلفية أزرار الإجراءات */
+    --action-btn-hover: #e2e8f0;   /* لون الخلفية لأزرار الإجراءات عند التأشير */
+    --text-color: #0D1424;         /* لون النص الداكن الأساسي */
+    --text-dark: #1a252f;          /* لون النص شديد الدكنة (للعناوين) */
+    --text-muted: #7f8c8d;         /* لون النصوص الرمادية/الفرعية */
+    --text-sidebar: #94A3B8;       /* لون نصوص عناصر القائمة الجانبية */
+    --text-white: #ffffff;         /* لون النصوص البيضاء */
+    --border-color: #e9edf7;       /* لون الحدود الفاصلة الأساسي */
+    --border-light: #edf2f7;       /* لون الحدود الفاصلة الخفيفة داخل الجداول */
+    --border-input: #dcdfe6;       /* لون حدود مدخلات البحث والقوائم المنسدلة */
+    --shadow-main: 0px 18px 40px rgba(112, 144, 176, 0.12); /* الظل الأساسي للمكونات الكبيرة */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);           /* الظل الخفيف للبطاقات */
+}
+
+/* إعادة ضبط تنسيق الصفحة الشامل */
+* {
+    margin: 0;                          /* تصفير الهوامش الخارجية الافتراضية */
+    padding: 0;                         /* تصفير الهوامش الداخلية الافتراضية */
+    box-sizing: border-box;             /* إدراج الحدود والهوامش ضمن الحجم الكلي للعنصر */
+    font-family: 'Cairo', sans-serif;   /* تطبيق خط Cairo على جميع العناصر */
+}
+
+/* تنسيق جسم الصفحة */
+body {
+    background-color: var(--bg-color);  /* تعيين لون الخلفية العامة للصفحة */
+    color: var(--text-color);           /* تعيين لون النص الافتراضي */
+    direction: inherit;                 /* ياخد الاتجاه من وسم html حسب اللغة */
+}
+
+/* حاوية لوحة التحكم الرئيسية */
+.dashboard-container {
+    display: flex;                      /* صف العناصر أفقيًا بواسطة Flexbox */
+    min-height: 100vh;                  /* جعل الارتفاع يغطي كامل الشاشة على الأقل */
+}
+
+
+/* المحتوى الرئيسي للموقع */
+.main-content {
+    margin-right: 260px;                /* ترك مسافة للقائمة الجانبية المثبتة يميناً */
+    flex: 1;                            /* جعل المحتوى يتمدد لملء المساحة المتبقية */
+    min-width: 0;                       /* منع طفح المحتوى خارج الحاوية في Flexbox */
+    padding: 30px;                      /* هوامش داخلية */
+    display: flex;                      /* تنظيم المحتوى رأسياً */
+    flex-direction: column;             /* ترتيب مكونات المحتوى فوق بعضها */
+    width: 100%;                        /* تحديد عرض الحاوية بكامل المساحة المتاحة */
+}
+
+/* الهيدر العلوي */
+.top-header {
+    display: flex;                      /* محاذاة عناصر الهيدر أفقياً */
+    justify-content: space-between;    /* توزيع العناصر على أطراف الهيدر */
+    align-items: center;                /* محاذاة العناصر في المنتصف رأسياً */
+    margin-bottom: 30px;                /* هامش سفلي للتعديل */
+}
+
+.user-profile {
+    display: flex;                      /* صف عناصر البروفايل أفقياً */
+    align-items: center;                /* توسيط العناصر رأسياً */
+    gap: 15px;                          /* المسافة بين عناصر الملف الشخصي */
+}
+
+.avatar {
+    width: 45px;                        /* عرض الصورة الرمزية */
+    height: 45px;                       /* ارتفاع الصورة الرمزية */
+    border-radius: 50%;                 /* جعل الشكل دائرياً */
+    background-color: var(--primary-color); /* لون خلفية الصورة الرمزية من المتغيرات */
+    color: var(--text-white);           /* لون الحرف الداخلي أبيض */
+    display: flex;                      /* استخدام Flexbox لتوسيط الحرف */
+    align-items: center;                /* توسيط الحرف رأسياً */
+    justify-content: center;             /* توسيط الحرف أفقيًا */
+    font-weight: bold;                  /* خط عريض للحرف */
+}
+
+
+/* دعم اتجاه اللغة الإنجليزية LTR */
+html[dir="ltr"] .sidebar {
+    left: 0;                            /* نقل القائمة للجهة اليسرى */
+    right: auto;                        /* تصفير الموقع الأيمن */
+    border-right: 1px solid var(--border-color); /* نقل الإطار لليمين */
+    border-left: none;                  /* إلغاء الإطار الأيسر */
+}
+
+html[dir="ltr"] .main-content {
+    margin-left: 260px !important;      /* إزاحة المحتوى لليسار */
+    margin-right: 0 !important;         /* تصفير الإزاحة اليمنى */
+    width: calc(100% - 260px);          /* تصغير العرض بقدر مساحة القائمة */
+    text-align: left !important;        /* محاذاة النص لليار */
+    direction: ltr !important;          /* تطبيق اتجاه الكتابة من اليسار لليمين */
+}
+
+html[dir="ltr"] .sidebar-menu a {
+    direction: ltr !important;          /* ضبط الاتجاه الداخلي للروابط */
+    flex-direction: row !important;     /* ترتيب العناصر أفقياً من اليسار */
+    justify-content: flex-start !important; /* محاذاة العناصر لبداية اليسار */
+    text-align: left !important;        /* محاذاة النص لليار */
+}
+
+html[dir="ltr"] .sidebar-menu a i,
+html[dir="ltr"] .sidebar-menu a svg {
+    margin-right: 10px !important;     /* مسافة الأيقونة عن النص باللغة الإنجليزية */
+    margin-left: 0 !important;          /* إلغاء المسافة اليسرى */
+}
+
+/* فلتر التواريخ */
+.date-filter-container {
+    display: flex;                      /* ترتيب محتويات الفلتر أفقياً */
+    align-items: center;                /* توسيط المحتوى رأسياً */
+    justify-content: start;             /* بداية العناصر من أول الحاوية */
+    gap: 15px;                          /* مسافة فاصلة بين عناصر الفلتر */
+    margin-top: 0;                      /* هامش علوي */
+    background-color: var(--card-bg);   /* لون خلفية الفلتر من المتغيرات */
+    padding: 12px 15px;                 /* الهوامش الداخلية للفلتر */
+    border-radius: 10px;                /* تدوير زوايا الفلتر */
+    box-shadow: var(--shadow-card);     /* ظل خفيف للفلتر مع تصحيح الصيغة */
+    width: fit-content;                 /* جعل العرض على قد المحتوى بالضبط */
+}
+
+.filter-group {
+    display: flex;                      /* صف مكونات الحقل أفقياً */
+    gap: 15px;                          /* الفجوة الفاصلة */
+    align-items: center;                /* محاذاة رأسية */
+}
+
+.filter-group label {
+    font-size: 15px;                    /* حجم خط التسمية */
+    font-weight: bold;                  /* جعل الخط عريضاً */
+    color: var(--text-dark);            /* لون خط النص */
+}
+
+.filter-group input[type="date"] {
+    padding: 3px 7px;                   /* هوامش داخلية لحقل التاريخ */
+    border: 1px solid var(--border-input); /* لون الإطار للحقل */
+    border-radius: 8px;                 /* تدوير زوايا حقل الإدخال */
+    outline: none;                      /* إزالة إطار التحدي الافتراضي */
+    font-family: inherit;               /* توريث الخط الأساسي */
+    color: var(--text-color);           /* لون نص التواريخ */
+    background-color: var(--bg-color);  /* لون خلفية حقل الإدخال */
+}
+
+.filter-group input[type="date"]:focus {
+    border-color: var(--primary-color); /* لون الحدود عند النقر والتركيز */
+}
+
+.btn-filter {
+    background-color: var(--success-color); /* خلفية الزر باللون الأخضر */
+    color: var(--text-white);           /* لون النص أبيض */
+    padding: 3px 10px;                  /* هوامش زر الفلترة */
+    border-radius: 8px;                 /* تدوير الزوايا */
+    border: none;                       /* إلغاء الحدود */
+    cursor: pointer;                    /* تغيير المؤشر ليد */
+    font-weight: 600;                   /* خط شبه عريض */
+    transition: background-color 0.2s ease; /* انقال سلس للون عند مرور المؤشر */
+}
+
+.btn-filter:hover {
+    background-color: var(--primary-color); /* تغيير لون خلفية الزر عند مرور المؤشر */
+}
+
+/* الحاوية الجامعة للكروت الإحصائية */
+.cards-wrapper {
+    display: flex;                      /* صف الكروت بجانب بعضها أفقيًا */
+    gap: 15px;                          /* المسافة الفاصلة بين الكروت */
+    flex-wrap: wrap;                    /* نزول الكروت لسطر جديد لو الشاشة ضيقة جداً */
+    align-items: stretch;               /* توحيد ارتفاع الكروت في نفس الصف */
+}
+
+/* تنسيق كارت المبيعات والكروت الإحصائية الشبيهة بها */
+.sales-card,
+.Cost-card,
+.profit-card,
+.cash-card {
+    display: flex;                      /* ترتيب محتويات الكارت داخلياً */
+    background-color: var(--card-bg);   /* لون خلفية الكارت */
+    margin-top: 10px;                   /* الهامش العلوي */
+    flex: 1 1 0;                        /* تقسيم العرض بالتساوي بين الكروت */
+    min-width: 200px;                   /* أقل عرض للكارت قبل ما ينزل لسطر جديد */
+    height: 150px;                      /* تحديد ارتفاع الكارت */
+    border: none;                       /* بدون حدود */
+    border-radius: 10px;                /* تدوير الحواف */
+    padding: 10px 10px;                 /* الهوامش الداخلية */
+    flex-direction: column;             /* ترتيب العناصر رأسيًا بالداخل */
+    justify-content: space-between;    /* توزيع المحتوى بين أعلى وأسفل الكارت */
+    box-shadow: var(--shadow-card);     /* تطبيق ظل البطاقات */
+}
+
+/* الجزء العلوي للكارت */
+.card-header {
+    display: flex;                      /* محاذاة العنوان والأيقونة أفقياً */
+    align-items: center;                /* محاذاة رأسية */
+    justify-content: space-between;    /* توزيع العناصر للأطراف */
+    margin-bottom: 50px;                /* مسافة فاصلة سفلى */
+}
+
+.card-title {
+    font-size: 18px;                    /* حجم عنوان الكارت */
+    font-weight: bold;                  /* خط عريض */
+    color: var(--text-color);           /* لون النص */
+}
+
+.card-icon {
+    font-size: 50px;                    /* حجم أيقونة الكارت */
+    color: var(--success-color);        /* لون الأيقونة الأخضر من المتغيرات */
+}
+
+/* محتوى الكارت الرئيسي */
+.card-body {
+    display: flex;                      /* صف المبلغ والعملة والشارة أفقياً */
+    align-items: baseline;              /* محاذاة أسطر النصوص المختلفة */
+    gap: 8px;                           /* المسافة بين الأرقام والرموز */
+    margin-top: -10px;                  /* إزاحة علوية تعديلية */
+}
+
+.amount {
+    font-size: 24px;                    /* حجم خط الرقم */
+    font-weight: bold;                  /* خط الرقم عريض */
+    color: var(--text-dark);            /* لون رقم المبلغ */
+}
+
+.currency {
+    font-size: 18px;                    /* حجم خط العملة */
+    color: var(--text-muted);           /* لون خط اسم العملة الرمادي */
+}
+
+/* الشارات الإحصائية داخل الكروت */
+.badge {
+    display: inline-flex;               /* محاذاة الشارة أفقياً بالداخل */
+    align-items: center;                /* محاذاة النص والرمز داخل الشارة رأسياً */
+    gap: 4px;                           /* المسافة الفاصلة داخل الشارة */
+    padding: 4px 8px;                   /* هوامش داخلية للشارة */
+    border-radius: 20px;                /* تدوير حواف الشارة بيضاوياً */
+    font-size: 12px;                    /* حجم خط الشارة */
+    font-weight: bold;                  /* خط عريض للشارة */
+    margin-right: auto;                 /* دفع الشارة لأقصى الجهة الأخرى في الكارت */
+}
+
+/* الشارة الإيجابية */
+.badge.positive {
+    color: var(--success-text);         /* لون نص النمو الأخضر الداكن */
+    background-color: var(--success-bg);/* خلفية خضراء فاتحة */
+}
+
+/* الشارة السلبية */
+.badge.negative {
+    color: var(--danger-text);          /* لون نص التراجع الأحمر الداكن */
+    background-color: var(--danger-bg); /* خلفية حمراء فاتحة */
+}
+
+/* دفع الشارة للطرف البعيد في الإنجليزية */
+html[dir="ltr"] .badge {
+    margin-right: 0;                    /* إلغاء الدفع الأيمن */
+    margin-left: auto;                  /* دفع الشارة لأقصى اليسار */
+}
+
+/* حاوية الرسم البياني/الداشبورد */
+.chart-container {
+    position: relative;                 /* إتاحة التموضع النسبي للعناصر الداخلية */
+    width: 100%;                        /* أخذ كامل عرض المساحة */
+    height: 350px;                      /* تحديد ارتفاع الرسم البياني */
+    background-color: var(--card-bg);   /* لون الخلفية أبيض من المتغيرات */
+    padding: 20px;                      /* هوامش داخلية */
+    border-radius: 12px;                /* تدوير حواف الإطار */
+    box-shadow: var(--shadow-card);     /* تطبيق ظل البطاقات الخفيف */
+    margin-top: 10px;                   /* مسافة فاصلة من الأعلى */
+}
+
+/* صف الرسوم البيانية الجديد جنب بعض */
+.charts-row {
+    display: flex;                      /* رسمان بجانب بعضهما أفقيًا */
+    gap: 15px;                          /* المسافة الفاصلة بين الرسوم */
+    margin-top: 10px;                   /* مسافة فاصلة من الأعلى */
+    flex-wrap: wrap;                    /* نزول الرسم التاني لسطر جديد في الشاشات الصغيرة */
+}
+
+/* كل رسم في الصف ياخد نص المساحة تقريباً */
+.charts-row .chart-container {
+    flex: 1;                            /* توزيع المساحة بالتساوي بين الرسوم */
+    min-width: 320px;                   /* أقل عرض قبل النزول لسطر جديد */
+    margin-top: 0;                      /* إلغاء الهامش العلوي لأن الصف نفسه فيه مسافة */
+}
+
+/* حالة العنصر النشط المخصصة */
+.active {
+    background-color: var(--primary-color) !important; /* لون الخلفية الأزرق المباشر */
+    color: var(--text-white) !important;                /* لون النص أبيض ناصع */
+    font-weight: bold !important;                       /* سمك الخط عريض */
+    border-right: 4px solid var(--primary-color) !important; /* شريط أيمن ملون */
+    border-radius: 8px 0 0 8px !important;              /* تدوير الزوايا اليسرى فقط */
+}
+
+/* لون الأيقونة والنص داخل العنصر النشط */
+.sidebar ul.menu li a.active i,
+.sidebar ul.menu li a.active span {
+    color: var(--text-white) !important;                /* إجبار النص والأيقونات بالداخل على اللون الأبيض */
+}
+
+/* ===================================================
+   تنسيقات الجداول والتنبيهات المكملة
+   =================================================== */
+
+/* شبكة توزيع المكونين السفليين بجانب بعضهما */
+.dashboard-grid-two {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+    flex-wrap: wrap; /* تسمح بالنزول لسطر جديد في الشاشات الصغيرة */
+}
+
+.flex-1 {
+    flex: 1;
+    min-width: 320px; /* ضمان عدم انكماش الكارت بشكل مشوه */
+}
+
+/* تنسيقات كروت السيولة المصغرة */
+.liquidity-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mini-card {
+    background-color: var(--action-btn-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mini-title {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.mini-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* الألوان الخاصة بالحالات والتنبيهات */
+.text-success { color: var(--success-text); }
+.text-danger  { color: var(--danger-color); }
+.text-warning { color: var(--warning-text); }
+
+.tag-danger {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+
+/*اضاقة انيميشن*/
+@keyframes anim {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+}
+
+.animation {
+    opacity: 0;
+    animation: anim  0.8s ease-out var(--anim-delay, 0s) forwards;
+
+}
+
+/* =====================================================================
+   لوحة التحكم المتقدمة — تنسيقات جديدة
+   الغرض: كل الكلاسات هنا اسمها مستقل (dash- / kpi- / panel- / tile-)
+          حتى لا تتعارض مع نفس الأسماء الموجودة في page-main.css
+   ===================================================================== */
+
+/* قائمة ألوان الرسوم البيانية */
+:root {
+    --chart-sales: #1d7cd6;      /* المبيعات */
+    --chart-costs: #1b3c6e;      /* التكاليف */
+    --chart-profit: #12a5b8;     /* الأرباح */
+    --chart-cash: #5b8def;       /* النقدية */
+    --chart-customers: #7c5cff;  /* العملاء */
+    --chart-suppliers: #f59e0b;  /* إلتزامات الموردين */
+}
+
+/* الحاوية الجامعة لكل أقسام اللوحة
+   ملاحظة: الصفحة دي معروضة جوه iframe في page-main.html، والسايدبار
+           ثابت (position:fixed) في الصفحة الأم فبيغطي أول 260px من
+           جهة السايدبار — لذلك الإزاحة لازم تكون هنا. */
+.dash-main {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    margin-inline-start: 260px;
+    max-width: calc(100% - 260px);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---------------------------------------------------------------------
+   1) شريط الفلترة + اختصارات النطاق الزمني
+   --------------------------------------------------------------------- */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-bar .date-filter-container {
+    margin-top: 0;
+}
+
+.quick-ranges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    background-color: var(--card-bg);
+    padding: 6px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+}
+
+.range-btn {
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.range-btn:hover {
+    background-color: var(--action-btn-bg);
+    color: var(--text-dark);
+}
+
+.range-btn.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-white);
+}
+
+/* ---------------------------------------------------------------------
+   2) الكروت الرئيسية الأربعة
+   --------------------------------------------------------------------- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+    gap: 16px;
+}
+
+.kpi-card {
+    --accent: var(--primary-color);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 152px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    border-top: 4px solid var(--accent);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-main);
+}
+
+/* لمعة خفيفة في زاوية الكارت */
+.kpi-card::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -40px;
+    inset-block-start: -40px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: .08;
+    pointer-events: none;
+}
+
+.kpi-sales  { --accent: var(--chart-sales); }
+.kpi-costs  { --accent: var(--chart-costs); }
+.kpi-profit { --accent: var(--chart-profit); }
+.kpi-cash   { --accent: var(--chart-cash); }
+
+.kpi-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.kpi-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.kpi-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+.kpi-scope {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.kpi-icon {
+    font-size: 32px;
+    color: var(--accent);
+    opacity: .85;
+    flex-shrink: 0;
+}
+
+.kpi-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.kpi-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text-dark);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.kpi-currency {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.kpi-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.kpi-foot .badge {
+    margin: 0;
+}
+
+.badge.warning {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.kpi-note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------
+   3) الكروت المصغرة (المؤشرات التشغيلية)
+   --------------------------------------------------------------------- */
+.mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 12px;
+}
+
+.mini-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-card);
+}
+
+.tile-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: var(--success-bg);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.tile-title {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tile-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.tile-cur {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   4) اللوحات (panels) والرسوم البيانية
+   --------------------------------------------------------------------- */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+}
+
+.panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.panel-titles {
+    min-width: 0;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.panel-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--action-btn-bg);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pill.up   { background-color: var(--success-bg); color: var(--success-text); }
+.pill.down { background-color: var(--danger-bg);  color: var(--danger-text); }
+
+.panel-body {
+    position: relative;
+    width: 100%;
+}
+
+.panel-body canvas {
+    max-width: 100%;
+}
+
+.chart-tall { height: 380px; }
+.chart-mid  { height: 300px; }
+
+/* شبكة لوحتين جنب بعض */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* شبكة الجدول + التنبيهات */
+.grid-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+/* ---------------------------------------------------------------------
+   5) الجدول التفصيلي
+   --------------------------------------------------------------------- */
+.table-scroll {
+    max-height: 430px;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--table-header-bg);
+    color: var(--text-dark);
+    font-weight: 700;
+    text-align: start;
+    white-space: nowrap;
+    padding: 11px 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.data-table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-color);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody tr:hover td {
+    background-color: #f5f9ff;
+}
+
+/* أفضل شهر في الفترة */
+.data-table tbody tr.best-month td {
+    background-color: #eaf3fd;
+    font-weight: 700;
+}
+
+.data-table tfoot td {
+    padding: 11px 12px;
+    background-color: var(--table-header-bg);
+    border-top: 2px solid var(--border-color);
+    font-weight: 800;
+    color: var(--text-dark);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.trend-up   { color: var(--success-text); font-weight: 700; }
+.trend-down { color: var(--danger-text);  font-weight: 700; }
+
+/* ---------------------------------------------------------------------
+   6) قائمة القراءات / التنبيهات
+   --------------------------------------------------------------------- */
+.alerts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 430px;
+    overflow: auto;
+    padding-inline-end: 4px;
+}
+
+.alert-item {
+    --tone: var(--chart-sales);
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: var(--action-btn-bg);
+    border-inline-start: 4px solid var(--tone);
+}
+
+.alert-item.tone-good { --tone: var(--chart-sales); }
+.alert-item.tone-warn { --tone: var(--warning-text); }
+.alert-item.tone-risk { --tone: var(--danger-color); }
+.alert-item.tone-info { --tone: var(--chart-costs); }
+
+.alert-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    color: var(--tone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.alert-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.alert-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.alert-body {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------
+   7) الاستجابة للشاشات الصغيرة
+   --------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .grid-table { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1000px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .chart-tall { height: 320px; }
+    .chart-mid  { height: 270px; }
+}
+
+@media (max-width: 640px) {
+    .dash-main { padding: 12px; gap: 12px; }
+    .kpi-value { font-size: 25px; }
+    .chart-tall { height: 260px; }
+    .chart-mid  { height: 230px; }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date-filter-container {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}

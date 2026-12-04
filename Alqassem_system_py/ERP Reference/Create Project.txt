@@ -1,0 +1,9 @@
+# انشاء مشروع دجانجو 
+mkdir ERP
+cd ERP
+python -m venv venv
+venv\Scripts\activate
+python -m pip install django
+django-admin startproject config .
+code .
+python manage.py runserver

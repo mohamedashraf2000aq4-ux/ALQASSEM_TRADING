@@ -1,0 +1,311 @@
+/* ===================================================
+   استيراد الخط وتأكيد المتغيرات الرئيسية (:root)
+   =================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #1d7cd6;       /* اللون الأساسي للموقع */
+    --secondary-color: #1b3c6e;     /* اللون الثانوي */
+    --accent-color: #1d7cd6;        /* لون التمييز المضاف للأزرار الرئيسية */
+    --success-color: #1d7cd6;       /* لون النجاح (الأخضر) */
+    --success-bg: #e0f2fe;          /* خلفية عناصر النجاح */
+    --success-text: #1b3c6e;        /* نص عناصر النجاح */
+    --warning-bg: #fef9c3;          /* خلفية التنبيهات */
+    --warning-text: #a16207;        /* نص التنبيهات */
+    --danger-color: #e74c3c;        /* لون التحذير والخطر (الأحمر) */
+    --danger-bg: #fee2e2;           /* خلفية الخطر والخلل */
+    --danger-text: #991b1b;         /* نص الخطر */
+    --bg-color: #f4f7fe;            /* خلفية الصفحة العامة */
+    --sidebar-bg: #0D1424;          /* خلفية القائمة الجانبية */
+    --sidebar-hover-bg: #334155;    /* خلفية التمرير للقائمة الجانبية */
+    --card-bg: #ffffff;            /* خلفية الكروت والجداول */
+    --table-header-bg: #fafbfc;     /* خلفية رؤوس الجداول */
+    --action-btn-bg: #f1f5f9;       /* خلفية الأزرار */
+    --action-btn-hover: #e2e8f0;    /* خلفية الأزرار عند التمرير */
+    --text-color: #0D1424;          /* النص الداكن */
+    --text-dark: #1a252f;           /* النص شديد الدكنة للعناوين */
+    --text-muted: #7f8c8d;          /* النص الرمادي الفرعي */
+    --text-sidebar: #94A3B8;        /* نص القائمة الجانبية */
+    --text-white: #ffffff;          /* النص الأبيض */
+    --border-color: #e9edf7;        /* الحدود الفاصلة الأساسية */
+    --border-light: #edf2f7;        /* الحدود الخفيفة */
+    --border-input: #dcdfe6;        /* حدود الإدخال */
+    --shadow-main: 0px 18px 40px rgba(112, 144, 176, 0.12); /* الظل الأساسي */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);           /* ظل البطاقات */
+}
+
+/* ===================================================
+   1. الإعدادات العامة والحاوية (Base & Dashboard Container)
+   =================================================== */
+/* ضبط إعدادات التنسيق العام لكافة مكونات الصفحة */
+* {
+    margin: 0;                          /* تصفير الهوامش الخارجية الافتراضية */
+    padding: 0;                         /* تصفير الهوامش الداخلية الافتراضية */
+    box-sizing: border-box;             /* إدراج الحدود والهوامش ضمن الحجم الكلي للعنصر */
+    font-family: 'Cairo', sans-serif;   /* تطبيق خط Cairo على جميع العناصر */
+}
+
+.main-content {
+    margin-right: 260px; /* دفع المحتوى يسار القائمة الثابتة */
+    flex: 1;
+    min-width: 0;
+    padding: 20px; /* يمكنك تقليلها إلى 20px لتوفير مساحة أوسع */
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 260px); /* تقليل عرض المحتوى بمقدار عرض القائمة لكي لا يرحل للشمال */
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* دعم اتجاه اللغة الإنجليزية LTR */
+html[dir="ltr"] .main-content {
+    margin-right: 0;                    /* تصفير الإزاحة اليمنى */
+    margin-left: 260px;                 /* ترك مسافة القائمة على اليسار */
+    width: calc(100% - 260px);          /* تصغير العرض بقدر مساحة القائمة */
+    text-align: left;                   /* محاذاة النص لليسار */
+}
+
+.dashboard-container {
+    /* max-width: 1400px; */
+    width: 100% ;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;             /* ترتيب أقسام الصفحة رأسياً */
+    gap: 20px;                          /* المسافة بين الأقسام الرئيسية */
+}
+
+/* ===================================================
+   2. هيدر الصفحة وأدوات الفلترة (Header & Filter Controls)
+   =================================================== */
+.page-header {
+    background: var(--card-bg);         /* لون خلفية أبيض متناسق */
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color); /* إطار ناعم موحد */
+    display: flex;
+    justify-content: space-between;    /* فصل العنوان عن أدوات التصفية على الأطراف */
+    align-items: center;
+    box-shadow: var(--shadow-card);    /* تطبيق الظل الخفيف للبطاقات */
+}
+
+.header-title h2 {
+    margin: 0;
+    font-size: 25px;
+    color: var(--primary-color);       /* لون العنوان باللون الأزرق الأساسي */
+    display: flex;
+    align-items: center;
+    gap: 10px;                          /* مسافة بين الأيقونة والنص */
+}
+
+.header-title p {
+    margin: 5px 0 0 0;
+    font-size: 18px;
+    color: var(--text-muted);          /* لون الوصف الفرعي الرمادي */
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.select-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-input); /* حدود مدخلات الاختيار */
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-color);
+    background-color: var(--card-bg);
+    outline: none;
+}
+
+.select-input:focus {
+    border-color: var(--primary-color); /* تغيير لون الإطار عند التركيز */
+}
+
+.btn-export {
+    background-color: var(--primary-color); /* زر التصدير باللون الأساسي */
+    color: var(--text-white);               /* النص باللون الأبيض */
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    white-space: nowrap;                    /* منع انكسار النص */
+    transition: background-color 0.2s ease;
+}
+
+.btn-export:hover {
+    background-color: #1d436b;            /* تدرج أغمق بسيط عند الوقوف بالماوس */
+}
+
+/* ===================================================
+   3. كروت المؤشرات السريعة (KPI Grid & Cards)
+   =================================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* توزيع تجاوبي للكروت */
+    gap: 15px;
+}
+
+.kpi-card {
+    background: var(--card-bg);
+    padding: 18px;
+    border-radius: 10px;
+    border-right: 4px solid var(--primary-color); /* الشريط الأيمن المميز للكارت */
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);              /* تطبيق ظلال الكروت من root */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kpi-title {
+    font-size: 16px;
+    color: var(--text-muted);                    /* لون التسمية الفرعية */
+}
+
+.kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-color);                    /* لون القيمة المالية */
+}
+
+.badge {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    width: fit-content;
+    white-space: nowrap;                         /* منع انكسار النص داخل الشارة */
+    font-weight: 600;
+}
+
+/* ربط شارات المؤشرات بمتغيرات root */
+.badge.positive { 
+    background: var(--success-bg); 
+    color: var(--success-text); 
+}
+.badge.negative { 
+    background: var(--danger-bg); 
+    color: var(--danger-text); 
+}
+.badge.neutral  { 
+    background: var(--action-btn-bg); 
+    color: var(--text-muted); 
+}
+
+/* ===================================================
+   4. جدول المقارنة ونقاط الضعف (Benchmark Table Section)
+   =================================================== */
+.content-section {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.section-header h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-responsive {
+    overflow-x: auto; /* إضافة شريط تمرير أفقي للشاشات الصغيرة */
+}
+
+.benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 14px;
+}
+
+.benchmark-table th, 
+.benchmark-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-light); /* حدود خفيفة بين الصفوف */
+    white-space: nowrap;
+}
+
+.benchmark-table th {
+    background-color: var(--table-header-bg);     /* خلفية رؤوس الجداول من root */
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* شارات حالات الأداء التنافسية */
+.tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.tag-success { 
+    background: var(--success-bg); 
+    color: var(--success-text); 
+}
+.tag-danger  { 
+    background: var(--danger-bg); 
+    color: var(--danger-text); 
+}
+.tag-warning { 
+    background: var(--warning-bg); 
+    color: var(--warning-text); 
+}
+
+/* ألوان قيم الانحراف الرقمي */
+.text-success { color: var(--success-color); font-weight: bold; }
+.text-danger  { color: var(--danger-color); font-weight: bold; }
+.text-warning { color: var(--warning-text); font-weight: bold; }
+
+/* ===================================================
+   5. كارت التوصيات والذكاء المالي (Smart Insights Card)
+   =================================================== */
+.insights-card {
+    background: #f0f7ff;                         /* خلفية مخصصة ومريحة لقسم التحليل الذكي */
+    border: 1px solid #cce3de;
+    border-right: 4px solid var(--primary-color);/* شريط مميز أزرق للتوصيات */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.insights-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.insights-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.insights-list {
+    margin: 0;
+    padding-right: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.insights-list li {
+    margin-bottom: 8px;
+}
+
+.insights-list strong {
+    color: var(--text-dark);
+}

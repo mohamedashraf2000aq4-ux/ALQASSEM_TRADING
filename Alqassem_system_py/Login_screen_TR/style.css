@@ -1,0 +1,184 @@
+/* 1. إعدادات الصفحة العامة لتوسيط الكارت */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #eaf3fb 0%, #d6e8f7 50%, #c2dcf2 100%);
+  /* تدرج أزرق فاتح من ألوان اللوجو */
+  display: flex;
+  justify-content: center;
+  /* توسيط أفقياً */
+  align-items: center;
+  /* توسيط رأسياً */
+  height: 100vh;
+  /* أخذ كامل ارتفاع الشاشة */
+  margin: 0;
+}
+
+/* 2. تصميم الكارت نفسه */
+.login-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(27, 60, 110, 0.15);
+  /* ظل بلمسة كحلي من اللوجو */
+  width: 380px;
+  /* عرض ثابت عشان الحجم مايتغيرش بين اللغتين */
+  max-width: calc(100vw - 40px);
+  /* يفضل جوه الشاشات الصغيرة */
+}
+
+.login-card h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #1b3c6e;
+  /* كحلي من اللوجو */
+}
+
+.login-card p {
+  color: #6b7280;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* 3. تنسيق عناصر الحقول */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-sizing: border-box;
+  /* لضمان عدم خروج الحقل عن حواف الكارت */
+  font-size: 14px;
+  direction: ltr;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #1d7cd6;
+  /* أزرق من اللوجو عند التركيز */
+  box-shadow: 0 0 0 3px rgba(29, 124, 214, 0.15);
+}
+
+/* 4. زر التسجيل */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #1d7cd6 0%, #1b3c6e 100%);
+  /* تدرج أزرق → كحلي من اللوجو */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 20px;
+  cursor: pointer;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #1b3c6e 0%, #152f57 100%);
+  /* كحلي أغمق عند التحويم */
+}
+
+
+.welcome {
+  text-align: center;
+  font-size: 25px;
+  color: #1b3c6e;
+  /* كحلي من اللوجو */
+  min-height: 68px;
+  /* مساحة سطرين — عشان الحجم ثابت عند تبديل اللغة */
+  display: flex;
+  align-items: center;
+  /* النص يفضل في نص المساحة رأسيًا */
+  justify-content: center;
+  /* وتوسيط أفقي */
+}
+
+.Logo-container {
+  display: flex;
+  justify-content: center;
+  /* لتوسيط اللوجو في المنتصف */
+  align-items: center;
+  /* لمحاذاته رأسيًا */
+  margin-bottom: 20px;
+}
+
+.Logo-main {
+  width: 170px;
+  /* عرض اللوجو */
+  height: auto;
+  /* الطول يتظبط لوحده عشان مايتشوهش */
+  display: block;
+}
+
+
+.lang-switch-container {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid #b9d4ec;
+  color: #1b3c6e;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+
+.lang-btn:hover {
+  background: #1d7cd6;
+  border-color: #1d7cd6;
+  color: #ffffff;
+}
+
+/* حاوية حقل كلمة المرور */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* تنسيق حقل الإدخال */
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+  /* مساحة للأيقونة حتى لا يتداخل النص معها */
+  box-sizing: border-box;
+  padding: 10px 12px;
+  direction: ltr;
+}
+
+/* تنسيق أيقونة العين */
+.password-wrapper i {
+  position: absolute;
+  top: 70%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6c757d;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.password-wrapper i:hover {
+  color: #0d6efd;
+  /* تغيير اللون عند التحويم */
+}

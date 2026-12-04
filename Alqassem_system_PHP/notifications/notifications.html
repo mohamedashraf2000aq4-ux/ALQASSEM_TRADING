@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز التنبيهات والتحذيرات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="notifications.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        <div class="dashboard-container">
+
+            <!-- 1. الهيدر وأدوات التحكم -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-bell"></i> <span id="notif-title">مركز التنبيهات والتحذيرات التشغيلية</span></h2>
+                    <p id="notif-subtitle">متابعة التنبيهات المالّية، انتهاء الوثائق والتراخيص، ونفاد المخزون لمنع المخاطر</p>
+                </div>
+                <div class="filter-controls">
+                    <button class="btn-action"><i class="fa-solid fa-check-double"></i> <span id="notif-btn-readall">تحديد الكل كـ "مقروء"</span></button>
+                    <button class="btn-export"><i class="fa-solid fa-gear"></i> <span id="notif-btn-settings">إعدادات التنبيهات</span></button>
+                </div>
+            </header>
+
+            <!-- 2. كروت ملخص التنبيهات (KPIs) -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title" id="notif-kpi1-title">تنبيهات حرجة (تطلب إجراء فوراً)</span>
+                    <div class="kpi-value text-danger">4 <span data-en="alerts">تنبيهات</span></div>
+                    <span class="badge negative" id="notif-kpi1-badge">خطر توقف أو غرامة 🔴</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="notif-kpi2-title">تنبيهات متوسطة الخطورة</span>
+                    <div class="kpi-value text-warning">7 <span data-en="alerts">تنبيهات</span></div>
+                    <span class="badge warning-badge" id="notif-kpi2-badge">تتطلب المتابعة خلال أسبوع 🟡</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="notif-kpi3-title">إشعارات تشغيلية ونظام</span>
+                    <div class="kpi-value">12 <span data-en="notifications">إشعاراً</span></div>
+                    <span class="badge neutral" id="notif-kpi3-badge">معلومات عامة 🔵</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="notif-kpi4-title">حالة نظام التنبيهات الآلي</span>
+                    <div class="kpi-value text-success" id="notif-kpi4-value">مُفعل بنجاح</div>
+                    <span class="badge positive" id="notif-kpi4-badge">ربط آلي مع البريد والسيستم</span>
+                </div>
+            </section>
+
+            <!-- 3. تصفية التنبيهات حسب الفئة (Tabs) -->
+            <div class="budget-tabs">
+                <button class="tab-btn active"><i class="fa-solid fa-layer-group"></i> <span id="notif-tab1">جميع التنبيهات (23)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-circle-exclamation text-danger"></i> <span id="notif-tab2">تحذيرات حرجة (4)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-id-card"></i> <span id="notif-tab3">تراخيص ووثائق (3)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-boxes-stacked"></i> <span id="notif-tab4">مخزون وسلسلة الإمداد (6)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-hand-holding-dollar"></i> <span id="notif-tab5">ديون ومستحقات مالية (5)</span></button>
+            </div>
+
+            <!-- 4. قائمة التنبيهات التفصيلية -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-list-ul"></i> <span id="notif-list-title">قائمة السجلات والتنبيهات الحالية</span></h3>
+                    <span class="badge neutral" id="notif-list-badge">تحديث آلي قبل: 5 دقائق</span>
+                </div>
+
+                <div class="notifications-list">
+
+                    <!-- تنبيه حرج - أحمر -->
+                    <div class="notification-item alert-danger">
+                        <div class="notif-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="notif-content">
+                            <div class="notif-header">
+                                <h4 data-en="Commercial registration expiring soon - Dammam Branch">قرب انتهاء السجل التجاري - فرع الدمام</h4>
+                                <span class="notif-time" data-en="2 hours ago">منذ ساعتين</span>
+                            </div>
+                            <p>السجل التجاري رقم <code>2050XXXXXX</code> ينتهي خلال <strong>5 أيام</strong>. يرجى
+                                التجديد لتجنب تجميد المعاملات البنكية.</p>
+                            <div class="notif-tags">
+                                <span class="tag tag-danger" data-en="Official Documents">وثائق رسمية</span>
+                                <span class="tag tag-danger" data-en="Urgent Action">إجراء عاجل</span>
+                            </div>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="btn-primary-sm" data-en="Renew Document">تجديد الوثيقة</button>
+                            <button class="btn-icon" title="تجاهل"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- تنبيه حرج - نفاد مخزون -->
+                    <div class="notification-item alert-danger">
+                        <div class="notif-icon"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="notif-content">
+                            <div class="notif-header">
+                                <h4 data-en="Critical raw material stock-out - (5W30 Engine Oil)">نفاد مخزون مادة خام حيوية - (زيت حرك 5W30)</h4>
+                                <span class="notif-time" data-en="4 hours ago">منذ 4 ساعات</span>
+                            </div>
+                            <p>وصل كمية الصنف في المخزن الرئيسي إلى <strong>0 جالون</strong>، وقد تم رفض 3 طلبات صرف
+                                آلياً بسبب تفعيل خيار منع السحب بالسالب.</p>
+                            <div class="notif-tags">
+                                <span class="tag tag-danger" data-en="Inventory">مخزون</span>
+                                <span class="tag tag-danger" data-en="Withdrawal Halted">توقف سحب</span>
+                            </div>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="btn-primary-sm" data-en="Create Purchase Order">إنشاء أمر شراء</button>
+                            <button class="btn-icon" title="تجاهل"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- تنبيه متوسط - أصفر (تحصيل ديون) -->
+                    <div class="notification-item alert-warning">
+                        <div class="notif-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="notif-content">
+                            <div class="notif-header">
+                                <h4 data-en="Credit period exceeded - Customer (Al Amal Trading Co.)">تجاوز فترة الائتمان - العميل (شركة الأمل للتجارة)</h4>
+                                <span class="notif-time" data-en="Yesterday">أمس</span>
+                            </div>
+                            <p>تجاوزت الفاتورة رقم <code>INV-2026-402</code> بمبلغ <strong>SR 45,000</strong> تاريخ
+                                الاستحقاق بمقدار 15 يوماً.</p>
+                            <div class="notif-tags">
+                                <span class="tag tag-warning" data-en="Debt Collection">تحصيل ديون</span>
+                                <span class="tag tag-warning" data-en="Customers">عملاء</span>
+                            </div>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="btn-action-sm" data-en="Send Reminder to Customer">إرسال تذكير للعميل</button>
+                            <button class="btn-icon" title="تجاهل"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- تنبيه متوسط - أصفر (شيكات برسم التحصيل) -->
+                    <div class="notification-item alert-warning">
+                        <div class="notif-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+                        <div class="notif-content">
+                            <div class="notif-header">
+                                <h4 data-en="Issued check due to supplier - (Modern Technology Co.)">استحقاق شيك صادرة للمورد - (شركة التقنية الحديثة)</h4>
+                                <span class="notif-time" data-en="Yesterday">أمس</span>
+                            </div>
+                            <p>شيك رقم <code>CHQ-99201</code> بقيمة <strong>SR 28,000</strong> يستحق الصرف من البنك
+                                الأهلي غداً. تأكد من توفر رصيد كافٍ.</p>
+                            <div class="notif-tags">
+                                <span class="tag tag-warning" data-en="Banks & Treasuries">بنوك وخزائن</span>
+                                <span class="tag tag-warning" data-en="Checks">شيكات</span>
+                            </div>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="btn-action-sm" data-en="View Bank Statement">عرض كشف البنك</button>
+                            <button class="btn-icon" title="تجاهل"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- إشعار معلوماتي - أزرق -->
+                    <div class="notification-item alert-info">
+                        <div class="notif-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="notif-content">
+                            <div class="notif-header">
+                                <h4 data-en="August 2026 Payroll Approved">اعتماد مسير مرتبات شهر أغسطس 2026</h4>
+                                <span class="notif-time" data-en="2 days ago">منذ يومين</span>
+                            </div>
+                            <p>تم اعتماد كشف الرواتب بنجاح وإرسال ملف السداد الآلي إلى البنك لتجهيز التحويلات.</p>
+                            <div class="notif-tags">
+                                <span class="tag tag-info" data-en="Payroll & Wages">مرتبات وأجور</span>
+                            </div>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="btn-icon" title="تم القراءة"><i class="fa-solid fa-check"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 5. قسم الرقابة الذكية والقواعد -->
+            <section class="insights-card">
+                <div class="insights-header">
+                    <i class="fa-solid fa-shield-virus"></i>
+                    <h4 id="notif-insights-title">قواعد وشروط التنبيهات الآلية للبرنامج</h4>
+                </div>
+                <ul class="insights-list">
+                    <li><strong>تنبيهات السجلات والتراخيص:</strong> يتم التنبيه تلقائياً قبل 60، 30، و7 أيام من تاريخ
+                        انتهاء أي وثيقة رسمية للمؤسسة أو الفروع.</li>
+                    <li><strong>الرقابة على المخزون:</strong> يُرسل إشعار فور وصول أي صنف إلى "نقطة إعادة الطلب (ROP)"
+                        مع اقتراح كمية الشراء تلقائياً.</li>
+                    <li><strong>تنبيهات السيولة والنقدية:</strong> يُحظر إجراء عمليات الصرف أو توقيع الشيكات في حال كان
+                        الرصيد المتوقع بالبنك يقل عن الالتزامات المستحقة.</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

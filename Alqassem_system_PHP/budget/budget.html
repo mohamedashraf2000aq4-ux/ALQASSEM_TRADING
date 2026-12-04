@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموازنات المستقبلية والتقديرية</title>
+    <!-- استدعاء الخط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="budget.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <main class="main-content">
+
+        <div class="dashboard-container">
+
+            <!-- 1. هيدر الصفحة والتحكم بالفترة التقديرية -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h2><i class="fa-solid fa-calculator"></i> <span id="bud-title">الموازنات المستقبلية والتقديرية</span></h2>
+                    <p id="bud-subtitle">تخطيط التقديرات المالية، موازنة التدفقات، والمخزون للفترات القادمة</p>
+                </div>
+                <div class="filter-controls">
+                    <select class="select-input">
+                        <option data-en="Estimated Budget for 2027">الموازنة التقديرية لعام 2027</option>
+                        <option data-en="Estimated Budget for 2026 (Actual)">الموازنة التقديرية لعام 2026 (الفعالية)</option>
+                    </select>
+                    <select class="select-input">
+                        <option data-en="Quarterly Distribution (Q1 - Q4)">توزيع ربع سنوي (Q1 - Q4)</option>
+                        <option data-en="Monthly Distribution (12 Months)">توزيع شهري (12 شهر)</option>
+                    </select>
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> <span id="bud-btn-scenario">إنشاء سيناريو جديد</span></button>
+                    <button class="btn-export"><i class="fa-solid fa-file-excel"></i> <span id="bud-btn-export">تصدير الموازنة</span></button>
+                </div>
+            </header>
+
+            <!-- 2. كروت ملخص التقديرات المستقبلية (KPIs) -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title" id="bud-kpi1-title">المبيعات المستهدفة</span>
+                    <div class="kpi-value">SR 5,800,000</div>
+                    <span class="badge positive"><i class="fa-solid fa-arrow-up"></i> <span id="bud-kpi1-badge">نمو مستهدف +15%</span></span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="bud-kpi2-title">صافي التدرج النقدي التقديري</span>
+                    <div class="kpi-value">SR 1,120,000</div>
+                    <span class="badge positive" id="bud-kpi2-badge">سيولة آمنة مستهدفة</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="bud-kpi3-title">مشتريات المخزون التقديرية</span>
+                    <div class="kpi-value">SR 3,100,000</div>
+                    <span class="badge neutral" id="bud-kpi3-badge">تغطي 4 أرباع</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title" id="bud-kpi4-title">معدل انحراف الفعلي عن التقديري</span>
+                    <div class="kpi-value">2.4%</div>
+                    <span class="badge positive" id="bud-kpi4-badge">ضمن حدود الأمان (±5%)</span>
+                </div>
+            </section>
+
+            <!-- 3. شريط التنقل بين الموازنات الأربع (Navigation Tabs) -->
+            <div class="budget-tabs">
+                <button class="tab-btn active"><i class="fa-solid fa-chart-line"></i> <span id="bud-tab1">موازنة الدخل التقديرية</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-boxes-packing"></i> <span id="bud-tab2">موازنة المشتريات والمخزون</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-hand-holding-dollar"></i> <span id="bud-tab3">موازنة النقدية (Cash Budget)</span></button>
+                <button class="tab-btn"><i class="fa-solid fa-scale-balanced"></i> <span id="bud-tab4">موازنة المركز المالي التقديرية</span></button>
+            </div>
+
+            <!-- 4. محتوى الموازنة - (موازنة الدخل التقديرية كمثال رئيسي) -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-table-list"></i> <span id="bud-table-title">جدول موازنة الدخل التقديرية (Quarterly Income Budget)</span>
+                    </h3>
+                    <span class="badge neutral" id="bud-currency">العملة: ريال سعودي (SR)</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th id="bud-th-item">البند المالي</th>
+                                <th id="bud-th-q1">الربع الأول (Q1)</th>
+                                <th id="bud-th-q2">الربع الثاني (Q2)</th>
+                                <th id="bud-th-q3">الربع الثالث (Q3)</th>
+                                <th id="bud-th-q4">الربع الرابع (Q4)</th>
+                                <th id="bud-th-total">إجمالي السنة التقديري</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- المبيعات والإيرادات -->
+                            <tr class="row-highlight">
+                                <td><strong>إجمالي المبيعات التقديرية</strong></td>
+                                <td>SR 1,300,000</td>
+                                <td>SR 1,450,000</td>
+                                <td>SR 1,500,000</td>
+                                <td>SR 1,550,000</td>
+                                <td class="text-primary font-bold">SR 5,800,000</td>
+                            </tr>
+                            <tr>
+                                <td>يُخصم: تكلفة البضاعة المباعة (COGS)</td>
+                                <td>(SR 780,000)</td>
+                                <td>(SR 870,000)</td>
+                                <td>(SR 900,000)</td>
+                                <td>(SR 930,000)</td>
+                                <td class="text-danger">(SR 3,480,000)</td>
+                            </tr>
+                            <tr class="row-summary">
+                                <td><strong>مجمل الربح التقديري (Gross Profit)</strong></td>
+                                <td><strong>SR 520,000</strong></td>
+                                <td><strong>SR 580,000</strong></td>
+                                <td><strong>SR 600,000</strong></td>
+                                <td><strong>SR 620,000</strong></td>
+                                <td class="text-success font-bold">SR 2,320,000</td>
+                            </tr>
+
+                            <!-- المصروفات التشغيلية -->
+                            <tr>
+                                <td>المصروفات الإدارية والعمومية</td>
+                                <td>(SR 150,000)</td>
+                                <td>(SR 155,000)</td>
+                                <td>(SR 160,000)</td>
+                                <td>(SR 165,000)</td>
+                                <td>(SR 630,000)</td>
+                            </tr>
+                            <tr>
+                                <td>مصاريف التسويق البيعية</td>
+                                <td>(SR 80,000)</td>
+                                <td>(SR 90,000)</td>
+                                <td>(SR 85,000)</td>
+                                <td>(SR 95,000)</td>
+                                <td>(SR 350,000)</td>
+                            </tr>
+
+                            <!-- صافي الربح -->
+                            <tr class="row-final">
+                                <td><strong>صافي الربح التقديري (Net Income)</strong></td>
+                                <td class="text-success">SR 290,000</td>
+                                <td class="text-success">SR 335,000</td>
+                                <td class="text-success">SR 355,000</td>
+                                <td class="text-success">SR 360,000</td>
+                                <td class="text-success font-bold font-lg">SR 1,340,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 5. تحليل الحساسية والتوصيات المستقبلية -->
+            <section class="insights-card">
+                <div class="insights-header">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h4 id="bud-insights-title">ملاحظات وتحليل سيناريوهات الموازنة (Sensitivity Analysis)</h4>
+                </div>
+                <ul class="insights-list">
+                    <li><strong>موازنة النقدية:</strong> يُتوقع وجود فائض نقدي بنهاية الربع الثاني يبلغ <strong>SR
+                            420,000</strong> يوصى باستثماره في تعزيز مخزون موسم الربع الثالث.</li>
+                    <li><strong>موازنة المخزون:</strong> تم احتساب نسبة هدر متوقعة قدرها <strong>1.2%</strong> ضمن
+                        موازنة المشتريات التقديرية.</li>
+                    <li><strong>سيناريو التحفظ (Stress Test):</strong> في حال انخفاض المبيعات التقديرية بنسبة 10%، سيظل
+                        صافي الربح موجباً عند قيمة <strong>SR 850,000</strong>.</li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

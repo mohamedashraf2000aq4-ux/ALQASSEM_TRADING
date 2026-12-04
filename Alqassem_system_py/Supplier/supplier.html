@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاسم للتجارة</title>
+    <!--ربط مع Css-->
+    <link rel="stylesheet" href="supplier.css">
+    <!--ربط مع جافا اسكريبت لتغيير  من العربية للانجليزية-->
+    <!-- <script src="..//Login_screen_TR/script.js" defer></script> -->
+    <!--رابط استدعاء ايقونات-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!--ربط ملف JS مع HTML للتححكم في صفحة الموردين-->
+    <script src="supplier.js" defer></script>
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- المحتوى الرئيسي Main Content -->
+        <main class="main-content">
+
+            <!-- الهيدر العلوي للصفحة -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h1><i class="fa-solid fa-truck-field"></i> <span id="sup-title">إدارة الموردين</span></h1>
+                    <p id="sup-subtitle">عرض وتحليل أرصدة الموردين وسجل المشتريات المستحقة</p>
+                </div>
+                <div class="header-actions">
+                    <button onclick="openSupplierModal()" class="btn btn-primary"><i class="fa-solid fa-plus"></i> <span id="sup-btn-add">إضافة مورد جديد</span></button>
+                </div>
+            </header>
+
+            <!-- كروت الإحصائيات -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p class="card-title " id="sup-stat-total">إجمالي الموردين</p>
+                    <div class="stat-value">55 <span data-en="suppliers">مورد</span></div>
+                </div>
+                <div class="stat-card">
+                    <p class="card-title " id="sup-stat-purchases">إجمالي مشتريات الموردين</p>
+                    <div class="stat-value">ج.م 200,000</div>
+                </div>
+                <div class="stat-card">
+                    <p class="card-title " id="sup-stat-debts">الديون المستحقة (علينا)</p>
+                    <div class="stat-value text-danger">ج.م 10,000</div>
+                </div>
+                <div class="stat-card">
+                    <p class="card-title " id="sup-stat-active">الموردون النشطون</p>
+                    <div class="stat-value">30 <span data-en="suppliers">مورد</span></div>
+                </div>
+            </section>
+
+            <!-- شريط التصفية والبحث -->
+            <section class="filter-bar">
+                <select class="filter-select">
+                    <option value="" id="sup-filter-all">جميع الحالات</option>
+                    <option value="due" id="sup-filter-due">مستحق السداد</option>
+                    <option value="completed" id="sup-filter-completed">مكتمل السداد</option>
+                </select>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="أبحث باسم المورد، رقم الجوال، أو السجل التجاري..." data-en-ph="Search by supplier name, mobile number, or CR...">
+                </div>
+            </section>
+
+            <!-- جدول البيانات -->
+            <section class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th id="sup-th-name">اسم المورد</th>
+                            <th id="sup-th-mobile">رقم الجوال</th>
+                            <th id="sup-th-purchases">إجمالي المشتريات</th>
+                            <th id="sup-th-balance">الرصيد المتبقي (الأجل)</th>
+                            <th id="sup-th-status">حالة الحساب</th>
+                            <th id="sup-th-actions">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="vendor-info">
+                                    <div class="avatar">م</div>
+                                    <div>
+                                        <div class="vendor-name">مؤسسة عثمان محمد </div>
+                                        <div class="vendor-sub">الرياض - حي الملز</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>0501234567</td>
+                            <td>ج.م 125,000</td>
+                            <td class="text-danger">ج.م 15,400</td>
+                            <td><span class="badge badge-warning" data-en="Due for Payment">مستحق السداد</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-action"><i class="fa-regular fa-file-lines"></i> <span data-en="Statement">كشف حساب</span></button>
+                                    <button class="btn-action"><i class="fa-solid fa-pen"></i> <span data-en="Edit">تعديل</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="vendor-info">
+                                    <div class="avatar">ش</div>
+                                    <div>
+                                        <div class="vendor-name">شركة الصفا </div>
+                                        <div class="vendor-sub">جدة - حي الصفا</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>0559876543</td>
+                            <td>ج.م 84,200</td>
+                            <td class="text-success">ج.م 0.00</td>
+                            <td><span class="badge badge-success" data-en="Payment Complete">مكتمل السداد</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-action"><i class="fa-regular fa-file-lines"></i> <span data-en="Statement">كشف حساب</span></button>
+                                    <button class="btn-action"><i class="fa-solid fa-pen"></i> <span data-en="Edit">تعديل</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+            <!------------------------------------------------
+    اضافة مورد جديد
+   ---------------------------------------------------->
+            <div id="addSupplierModal" class="modal-overlay">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="sup-modal-title">إضافة مورد جديد</h2>
+                        <button class="close-btn" onclick="closeSupplierModal()">&times;</button>
+                    </div>
+
+                    <form id="addSupplierForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-section">
+                            <label class="section-title" id="sup-sec-type">نوع المورد</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="supplierType" value="commercial" checked checked
+                                        onchange="toggleTaxSection()"> <span data-en="Commercial">تجاري</span></label>
+                                <label><input type="radio" name="supplierType" value="individual" checked
+                                        onchange="toggleTaxSection()"> <span data-en="Individual">فردي</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <label class="section-title" id="sup-sec-basic">البيانات الأساسية</label>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label id="sup-lbl-name">الاسم *</label>
+                                    <input type="text" required placeholder="اسم العميل أو الشركة" data-en-ph="Supplier or company name">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-email">البريد الإلكتروني</label>
+                                    <input type="email" placeholder="example@domain.com">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-mobile">رقم الجوال *</label>
+                                    <input type="tel" required placeholder="05xxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section" id="taxSection">
+                            <label class="section-title" id="sup-sec-tax">البيانات الضريبية</label>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label id="sup-lbl-vat">الرقم الضريبي</label>
+                                    <input type="text" placeholder="Xxxxxxxxxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <label class="section-title" id="sup-sec-address">العنوان</label>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label id="sup-lbl-country">الدولة</label>
+                                    <input type="text" value="مصر">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-city">المدينة</label>
+                                    <input id="userCityDisplay" type="text" placeholder="القاهرة" data-en-ph="Cairo">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-district">الحي</label>
+                                    <input type="text" placeholder="اسم الحي" data-en-ph="District name">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-street">اسم الشارع</label>
+                                    <input type="text" placeholder="اسم الشارع" data-en-ph="Street name">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-building">رقم المبنى</label>
+                                    <input type="text" placeholder="1234">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-streetno">رقم الشارع (الفرعي)</label>
+                                    <input type="text" placeholder="5678">
+                                </div>
+                                <div class="form-group">
+                                    <label id="sup-lbl-zip">الرمز البريدي</label>
+                                    <input type="text" placeholder="12345">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-cancel" onclick=closeSupplierModal(); id="sup-btn-cancel">إلغاء</button>
+                            <button type="submit" class="btn-submit" id="sup-btn-save">حفظ المورد</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <!-- نافذة كشف الحساب المنبثقة -->
+            <div id="statementModal" class="modal-overlay">
+                <div class="modal-content" style="max-width: 800px;">
+                    <div class="modal-header">
+                        <div>
+                            <h2 id="statementCustomerName">كشف حساب - مورد</h2>
+                            <small id="statementCustomerPhone" style="color: #6b7280;">0500000000</small>
+                        </div>
+                        <button class="close-btn" onclick="closeStatementModal()">&times;</button>
+                    </div>
+
+                    <!-- ملخص مالي سريع داخل كشف الحساب -->
+                    <div class="statement-summary">
+                        <div class="summary-box">
+                            <span id="sup-sum-purchases">إجمالي المشتريات</span>
+                            <strong id="modalTotalSales">ج.م 0.00</strong>
+                        </div>
+                        <div class="summary-box">
+                            <span id="sup-sum-paid">إجمالي المدفوعات</span>
+                            <strong id="modalTotalPaid" style="color: #1d7cd6;">ج.م 0.00</strong>
+                        </div>
+                        <div class="summary-box">
+                            <span id="sup-sum-remaining">الرصيد المتبقي (الأجل)</span>
+                            <strong id="modalRemaining" style="color: #dc2626;">ج.م 0.00</strong>
+                        </div>
+                    </div>
+
+                    <!-- جدول الحركات المالية -->
+                    <table class="statement-table">
+                        <thead>
+                            <tr>
+                                <th id="sup-sth-date">التاريخ</th>
+                                <th id="sup-sth-type">نوع الحركة</th>
+                                <th id="sup-sth-ref">رقم مرجعي</th>
+                                <th id="sup-sth-debit">مدين (عليك)</th>
+                                <th id="sup-sth-credit">دائن (لك)</th>
+                                <th id="sup-sth-balance">الرصيد</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statementTableBody">
+                            <!-- سيتم تعبئة الحركات هنا عبر الجافاسكربت -->
+                        </tbody>
+                    </table>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" onclick="window.print()">
+                            <i class="fa-solid fa-print"></i> <span id="sup-btn-printstmt">طباعة كشف الحساب</span>
+                        </button>
+                        <button type="button" class="btn-cancel" onclick="exportStatementToExcel()">
+                            <i class="fa-solid fa-file-excel" style="color: #1d7cd6;"></i> <span id="sup-btn-excel">تصدير إكسل</span>
+                        </button>
+                        <button type="button" class="btn-submit" onclick="closeStatementModal()" id="sup-btn-close">إغلاق</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+
+
+
+
+
+
+</body>
+
+</html>

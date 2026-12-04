@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاسم للتجارة</title>
+    <!--رابط صفحة CSS-->
+    <link rel="stylesheet" href="screen copy.css">
+    <!--رابط صفحة JS-->
+    <script src="Screen.js" defer></script>
+    <!--رابط صفحة JS-->
+    <!-- <script src="../Login_screen_TR/script.js" defer></script> -->
+    <!--رابط استيراد الايقون -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!--  رابط استدغاء لمكتبة Chart.js عبر شبكة توصيل المحتوى (CDN). -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!--  رابط ربط ملف css لضبط العرض على الجوال -->
+    <link rel="stylesheet" href="../page-main.css">
+    <!--  رابط ربط ملف JS لضبط العرض على الجوال -->
+
+
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!--المحتوى الرئيسي للصفحة -->
+        <main class="main-content">
+
+            <!-- اضافة فلتر تاريخ -->
+            <div class="date-filter-container animation" style="--anim-delay: 0.2s;">
+                <div class="filter-group">
+                    <label for="from-date" id="filter-from">من</label>
+                    <input type="date" id="from-date" name="from-date">
+                </div>
+                <div class="filter-group">
+                    <label for="to-date" id="filter-to">إلى</label>
+                    <input type="date" id="to-date" name="to-date">
+                </div>
+                <button type="button" class="btn-filter" id="btn-filter">تطبيق الفلتر </button>
+            </div>
+
+            <!--اضافة (Cards - KPI)-->
+            <div class="cards-wrapper animation" style="--anim-delay: 0.4s;">
+                <!--كارد المبيعات -->
+                <div class="sales-card">
+                    <!-- الجزء العلوي: العنوان والأيقونة -->
+                    <div class="card-header">
+                        <span class="card-title" id="card-sales"> اجمالي المبيعات</span>
+                        <i class="fa-solid fa-receipt card-icon"></i>
+                    </div>
+
+                    <!-- الجزء السفلي: القيمة والعملة -->
+                    <div class="card-body">
+                        <span class="amount">215,145</span>
+                        <span class="currency">SR</span>
+                        <span class="badge positive">
+                            <i class="fa-solid fa-arrow-up"></i> 12%
+                        </span>
+
+                    </div>
+                </div>
+
+                <!-- كارد التكاليف -->
+                <div class="Cost-card">
+                    <!-- الجزء العلوي: العنوان والأيقونة -->
+                    <div class="card-header">
+                        <span class="card-title" id="card-costs"> اجمالي التكاليف</span>
+                        <i class="fa-solid fa-money-bill-transfer card-icon"></i>
+                    </div>
+
+                    <!-- الجزء السفلي: القيمة والعملة -->
+                    <div class="card-body">
+                        <span class="amount">195,155</span>
+                        <span class="currency">SR</span>
+
+                    </div>
+
+                    <!--نسبة التكاليف من المبيعات-->
+                    <div class="card-body">
+                        85.7% من المبيعات
+                    </div>
+                </div>
+
+                <!--كارد الأرباح -->
+                <div class="profit-card">
+                    <!-- الجزء العلوي: العنوان والأيقونة -->
+                    <div class="card-header">
+                        <span class="card-title" id="card-profit">إجمالي الأرباح</span>
+                        <i class="fa-solid fa-money-bill-wave card-icon"></i>
+                    </div>
+
+                    <!-- الجزء السفلي: القيمة والعملة -->
+                    <div class="card-body">
+                        <span class="amount">19,999</span>
+                        <span class="currency">SR</span>
+                    </div>
+
+                    <!-- في بطاقة الأرباح -->
+                    <div class="badge badge-success">
+                        9.3% هامش ربح
+                    </div>
+                </div>
+
+                <!--كارد السيولة -->
+                <div class="cash-card">
+                    <!-- الجزء العلوي: العنوان والأيقونة -->
+                    <div class="card-header">
+                        <span class="card-title" id="card-cash">تغطية السيولة للإلتزمات </span>
+                        <i class="fa-solid fa-cash-register card-icon"></i>
+                    </div>
+
+                    <!-- الجزء السفلي: القيمة والعملة -->
+                    <div class="card-body">
+                        <span class="amount">2.1</span>
+                        <span class="currency" id="cash-unit">مرة</span>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!--اضافة (Charts - معدلات النمو والتحصيل)-->
+            <div class="charts-row">
+                <div class="chart-container animation" style="--anim-delay: 0.8s;">
+                    <canvas id="growthChart"></canvas>
+                </div>
+                <div class="chart-container animation" style="--anim-delay: 0.9s;">
+                    <canvas id="collectionChart"></canvas>
+                </div>
+            </div>
+
+            <!--اضافة (Cards - KPI 2)-->
+            <div class="chart-container animation" style="--anim-delay: 0.6s;">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+    </div>
+
+    </main>
+    </div>
+
+    <script src="../lang.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+/* استيراد خط Cairo من مكتبة خطوط جوجل لاستخدامه في تصميم التصميم */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+/* تعريف كافة المتغيرات الرئيسية للألوان، الخلفيات، والظلال لإعادة استخدامها وسهولة تعديلها */
+:root {
+    --primary-color: #1d7cd6;      /* اللون الأساسي للموقع */
+    --secondary-color: #1b3c6e;    /* اللون الثانوي (للشارات الإيجابية أو النصوص الخضراء) */
+    --success-color: #1d7cd6;      /* لون حالة النجاح الرئيسي (الأخضر) */
+    --success-bg: #e0f2fe;         /* خلفية الشارات الخضراء (مكتمل السداد) */
+    --success-text: #1b3c6e;       /* نص الشارات الخضراء */
+    --warning-bg: #fef9c3;         /* خلفية الشارات الصفراء (مستحق السداد) */
+    --warning-text: #a16207;       /* نص الشارات الصفراء */
+    --danger-color: #e74c3c;       /* لون الحالات التحذيرية/الديون (الأحمر) */
+    --bg-color: #f4f7fe;           /* لون الخلفية العامة للصفحة */
+    --sidebar-bg: #0D1424;         /* لون خلفية القائمة الجانبية الداكنة */
+    --sidebar-hover-bg: #334155;   /* لون خلفية عناصر القائمة عند مرور المؤشر عليها */
+    --card-bg: #ffffff;           /* لون خلفية الكروت والجداول */
+    --table-header-bg: #fafbfc;    /* لون خلفية رؤوس الجداول */
+    --action-btn-bg: #f1f5f9;      /* لون خلفية أزرار الإجراءات */
+    --action-btn-hover: #e2e8f0;   /* لون الخلفية لأزرار الإجراءات عند التأشير */
+    --text-color: #0D1424;         /* لون النص الداكن الأساسي */
+    --text-dark: #1a252f;          /* لون النص شديد الدكنة (للعناوين) */
+    --text-muted: #7f8c8d;         /* لون النصوص الرمادية/الفرعية */
+    --text-sidebar: #94A3B8;       /* لون نصوص عناصر القائمة الجانبية */
+    --text-white: #ffffff;         /* لون النصوص البيضاء */
+    --border-color: #e9edf7;       /* لون الحدود الفاصلة الأساسي */
+    --border-light: #edf2f7;       /* لون الحدود الفاصلة الخفيفة داخل الجداول */
+    --border-input: #dcdfe6;       /* لون حدود مدخلات البحث والقوائم المنسدلة */
+    --shadow-main: 0px 18px 40px rgba(112, 144, 176, 0.12); /* الظل الأساسي للمكونات الكبيرة */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);           /* الظل الخفيف للبطاقات */
+}
+
+/* ضبط إعدادات التنسيق العام لكافة مكونات الصفحة */
+* {
+    margin: 0;                          /* تصفير الهوامش الخارجية الافتراضية */
+    padding: 0;                         /* تصفير الهوامش الداخلية الافتراضية */
+    box-sizing: border-box;             /* إدراج الحدود والهوامش ضمن الحجم الكلي للعنصر */
+    font-family: 'Cairo', sans-serif;   /* تطبيق خط Cairo على جميع العناصر */
+}
+
+/* تنسيقات جسم الصفحة العام */
+body {
+    background-color: var(--bg-color);  /* تعيين لون الخلفية العامة للصفحة */
+    color: var(--text-color);           /* تعيين لون النص الافتراضي */
+    direction: inherit;                 /* ياخد الاتجاه من وسم html حسب اللغة */
+}
+
+/* الحاوية الرئيسية للوحة التحكم */
+.dashboard-container {
+    display: flex;                      /* استخدام Flexbox لصف عناصر الصفحة بجانب بعضها */
+    min-height: 100vh;                  /* جعل الحاوية تأخذ كامل ارتفاع الشاشة على الأقل */
+}
+
+
+/* حاوية المحتوى الرئيسي */
+.main-content {
+    margin-right: 260px;                /* إزاحة المحتوى لليمين لتجنب التداخل مع القائمة المثبتة */
+    flex: 1;                            /* جعل المحتوى يتمدد لملء باقي المساحة المتبقية */
+    min-width: 0;                       /* منع انكماش المحتوى بشكل خاطئ ضمن Flexbox */
+    padding: 30px;                      /* هوامش داخلية للمحتوى الرئيسي */
+    display: flex;                      /* استخدام Flexbox لتنظيم العناصر رأسياً */
+    flex-direction: column;             /* ترتيب العناصر الداخلية فوق بعضها */
+    width: 100%;                        /* جعل العرض كاملاً بالنسبة للمساحة المتاحة */
+}
+
+/* دعم اتجاه اللغة الإنجليزية LTR */
+html[dir="ltr"] .main-content {
+    margin-right: 0;                    /* تصفير الإزاحة اليمنى */
+    margin-left: 260px;                 /* ترك مسافة القائمة على اليسار */
+    width: calc(100% - 260px);          /* تصغير العرض بقدر مساحة القائمة */
+    text-align: left;                   /* محاذاة النص لليسار */
+}
+
+/* فئة التنشيط الخاصة بالإجبار وتأكيد اللون الأخضر */
+.active {
+    background-color: var(--primary-color) !important; /* إجبار الخلفية لتكون اللون الأزرق النشط */
+    color: var(--text-white) !important;                /* إجبار النص ليكون باللون الأبيض */
+    font-weight: bold !important;                       /* جعل الخط عريضاً */
+    border-right: 4px solid var(--primary-color) !important; /* إضافة شريط ملون على الحافة اليمنى */
+    border-radius: 8px 0 0 8px !important;              /* تدوير الحواف من جهة اليسار فقط */
+}
+
+.sidebar ul.menu li a.active i,
+.sidebar ul.menu li a.active span {
+    color: var(--text-white) !important;               /* إجبار لون النص والأيقونة الداخلية على اللون الأبيض */
+}
+
+
+/* ترويسة الصفحة الرئيسية */
+.header-main {
+    display: flex;                      /* توزيع عناصر الترويسة أفقياً */
+    justify-content: space-between;    /* إزاحة المحتوى إلى الأطراف المتقابلة */
+    align-items: center;                /* توسيط المحتوى رأسياً */
+    margin-bottom: 30px;                /* ترك مسافة فاصلة أسفل الترويسة */
+}
+
+.title-section h1 {
+    font-size: 22px;                    /* حجم عنوان الصفحة */
+    color: var(--text-dark);            /* لون العنوان الرئيسي */
+    display: flex;                      /* جعل الأيقونة بجانب النص */
+    align-items: center;                /* محاذاة الأيقونة والنص رأسياً */
+    gap: 10px;                          /* المسافة بين أيقونة العنوان والنص */
+}
+
+.title-section p {
+    font-size: 16px;                    /* حجم خط الوصف الفرعي */
+    color: var(--text-muted);           /* لون رمادي خفيف للوصف الفرعي */
+    margin-top: 4px;                    /* إزاحة بسيطة عن العنوان العلوي */
+}
+
+/* زر إمكانية إضافة عميل جديد */
+.btn-add {
+    background-color: var(--success-color); /* تعيين اللون الأخضر كخلفية للزر */
+    color: var(--text-white);           /* جعل نص الزر باللون الأبيض */
+    border: none;                       /* إلغاء أي حدود للزر */
+    padding: 10px 20px;                 /* هوامش داخلية مناسبة للضغط */
+    border-radius: 8px;                 /* تدوير الزوايا */
+    font-weight: 600;                   /* جعل الخط شبه عريض */
+    cursor: pointer;                    /* تغيير شكل المؤشر لعلامة اليد */
+    display: flex;                      /* محاذاة النص والأيقونة بالداخل */
+    align-items: center;                /* محاذاة العناصر رأسياً */
+    gap: 8px;                           /* الفراغ بين الأيقونة والنص */
+    font-size: 14px;                    /* حجم الخط داخل الزر */
+}
+
+/* قسم بطاقات الإحصائيات (Grid) */
+.stats-cards {
+    display: grid;                      /* استخدام نظام الشبكة التخطيطي */
+    grid-template-columns: repeat(4, 1fr); /* إنشاء 4 أعمدة متساوية المساحة */
+    gap: 15px;                          /* المسافة الفاصلة بين الكروت */
+    margin-bottom: 25px;                /* تباعد أسفل قسم الكروت */
+}
+
+/* تصميم البطاقة/الكارت */
+.card {
+    background: var(--card-bg);         /* لون خلفية البطاقة */
+    padding: 20px;                      /* الهوامش الداخلية للبطاقة */
+    border-radius: 12px;                /* تدوير زوايا البطاقة */
+    box-shadow: var(--shadow-card);     /* تطبيق ظلال خفيفة للبطاقة */
+    text-align: center;                 /* توسيط المحتويات */
+    width: 290px;                       /* تحديد عرض ثابت للبطاقة */
+    height: 140px;                      /* تحديد ارتفاع ثابت للبطاقة */
+}
+
+.card-title {
+    font-size: 16px;                    /* حجم عنوان الكارت */
+    color: var(--text-muted);           /* لون عنوان الكارت */
+    display: block;                     /* جعل العنوان يمتد في سطر مستقل */
+    margin-bottom: 12px;                /* المسافة أسفل عنوان الكارت */
+    text-align: right;                  /* محاذاة النص إلى جهة اليمين */
+}
+
+.card-value {
+    font-size: 25px;                    /* حجم رقم القيمة الإحصائية */
+    font-weight: 700;                   /* جعل الرقم عريضاً بارزاً */
+    color: var(--text-dark);            /* لون رقم القيمة الإحصائية */
+    text-align: right;                  /* محاذاة الرقم للجهة اليمنى */
+}
+
+.card-value small {
+    font-size: 14px;                    /* تصغير حجم الكلمة الملحقة بالرقم (مثلاً: عميل) */
+    font-weight: 500;                   /* جعل الخط للملحق عادياً وغير عريض */
+}
+
+/* فئات لتغيير ألوان القيم الإحصائية */
+.text-red { 
+    color: var(--danger-color) !important; /* تلوين النص بالأحمر المباشر للحالات السلبية/الديون */
+}
+
+.text-green { 
+    color: var(--secondary-color) !important; /* تلوين النص بالأخضر المباشر للحالات الإيجابية */
+}
+
+/* قسم أدوات البحث والفلترة */
+.filter-section {
+    display: flex;                      /* صف حقل البحث ومقوّم الفلترة أفقياً */
+    gap: 15px;                          /* الفجوة الفاصلة بين عناصر الفلترة */
+    margin-bottom: 20px;                /* الهامش السفلي قبل الجدول */
+    background-color: var(--card-bg);   /* لون خلفية شريط الفلترة */
+    padding: 10px;                      /* الهوامش الداخلية للحاوية */
+    border-radius: 12px;                /* تدوير الحواف الخارجية */
+}
+
+/* القائمة المنسدلة للفلترة */
+.status-select {
+    padding: 10px 15px;                 /* الهوامش الداخلية للقائمة المنسدلة */
+    border: 1px solid var(--border-input); /* حدود القائمة المنسدلة */
+    border-radius: 8px;                 /* تدوير الزوايا */
+    background: var(--card-bg);         /* خلفية القائمة البيضاء */
+    color: var(--text-muted);           /* لون الخيارات داخل القائمة */
+    outline: none;                      /* إزالة إطار التحديد الأزرق الافتراضي عند التركيز */
+    font-size: 16px;
+}
+
+/* مربع البحث */
+.search-box {
+    flex-grow: 1;                       /* جعل مربع البحث يمتد ليملأ كامل المساحة المتبقية */
+    position: relative;                 /* تمكين التموضع النسبي للأيقونة الداخلية */
+}
+
+.search-box input {
+    width: 100%;                        /* جعل حقل الكتابة بملء عرض مربع البحث */
+    padding: 10px 40px 10px 15px;       /* هوامش داخلية لمنع كتابة النص فوق الأيقونة */
+    border: 1px solid var(--border-input); /* إطار حقل الإدخال */
+    border-radius: 8px;                 /* تدوير زوايا حقل الإدخال */
+    outline: none;                      /* إزالة التحديد الافتراضي للمتصفح */
+    font-size: 13px;                    /* حجم خط حقل الإدخال */
+}
+
+.search-icon {
+    position: absolute;                 /* تثبيت مكان الأيقونة مطلقاً داخل مربع البحث */
+    right: 15px;                        /* إزاحتها من جهة اليمين */
+    top: 50%;                           /* إزاحتها رأسيًا للنصف */
+    transform: translateY(-50%);        /* محاذاة الأيقونة في منتصف الارتفاع تماماً */
+    color: var(--text-muted);           /* لون الأيقونة الرمادي */
+}
+
+/* تصميم جدول البيانات */
+.table-container {
+    background: var(--card-bg);         /* لون خلفية حاوية الجدول */
+    border-radius: 12px;                /* تدوير زوايا الجدول الخارجية */
+    overflow: hidden;                   /* قص أي جزء من الصفوف يخرج عن التدوير */
+    box-shadow: var(--shadow-main);     /* إعطاء حاوية الجدول ظلاً بارزاً */
+}
+
+table {
+    width: 100%;                        /* جعل الجدول يمتد بكامل عرض الحاوية */
+    border-collapse: collapse;          /* دمج الحدود ومنع وجود فواصل بين الخلايا */
+    text-align: right;                  /* محاذاة النصوص لليمين */
+}
+
+th {
+    background-color: var(--table-header-bg); /* لون خلفية خلايا العنوان العلوي */
+    padding: 15px 20px;                 /* هوامش داخلية لخلايا العناوين */
+    font-size: 13px;                    /* حجم خط العناوين */
+    color: var(--text-muted);           /* لون نصوص عناوين الأعمدة */
+    border-bottom: 1px solid var(--border-light); /* خط فاصل أسفل ترويسة الجدول */
+}
+
+td {
+    padding: 18px 20px;                 /* هوامش داخلية ل خلايا المحتوى */
+    border-bottom: 1px solid var(--border-light); /* خط فاصل بين صفوف الجدول */
+    font-size: 14px;                    /* حجم خط بيانات الجدول */
+    color: var(--text-color);           /* لون نص المحتوى داخل الخلايا */
+}
+
+/* معلومات العميل في خلايا الجدول */
+.client-info {
+    display: flex;                      /* صف رمز الصورة واسم العميل أفقيًا */
+    align-items: center;                /* محاذاة الصورة والنص رأسياً */
+    gap: 12px;                          /* المسافة بين الصورة الرمزية واسم العميل */
+}
+
+/* الرمز الدائري للصورة الرمزية (Avatar) */
+.avatar {
+    width: 38px;                        /* عرض الدائرة */
+    height: 38px;                       /* ارتفاع الدائرة */
+    background-color: var(--border-color); /* خلفية رمادية فاتحة للدائرة */
+    border-radius: 50%;                 /* تحويل الشكل المربع إلى دائري تماماً */
+    display: flex;                      /* استخدام Flexbox لتوسيط الحرف الداخلي */
+    align-items: center;                /* توسيط الحرف رأسياً */
+    justify-content: center;             /* توسيط الحرف أفقيًا */
+    font-weight: bold;                  /* جعله بخط عريض */
+    color: var(--text-color);           /* لون الحرف داخل الدائرة */
+}
+
+.client-info small {
+    display: block;                     /* جعل نص العنوان يظهر بسطر مستقل أسفل الاسم */
+    color: var(--text-muted);           /* لون فرعي خفيف للعنوان */
+    font-size: 11px;                    /* حجم خط العنوان المصغر */
+    margin-top: 2px;                    /* مسافة علوية بسيطة */
+}
+
+/* الشارات/البطاقات التعريفية الصغيرة (Badges) */
+.badge {
+    padding: 6px 14px;                  /* هوامش داخلية للشارة */
+    border-radius: 20px;                /* جعل حواف الشارة دائرية جداً (شكل بيضاوي) */
+    font-size: 12px;                    /* حجم خط نص الشارة */
+    font-weight: 600;                   /* خط شبه عريض */
+    display: inline-block;              /* جعل العنصر يأخذ مساحة نصّه فقط */
+}
+
+/* الشارة المستحقة (صفراء) */
+.badge-warning {
+    background-color: var(--warning-bg);/* لون خلفية الشارة الأصفر الفاتح */
+    color: var(--warning-text);         /* لون نص الشارة البني/الذهبي */
+}
+
+/* الشارة المكتملة (خضراء) */
+.badge-success {
+    background-color: var(--success-bg);/* لون خلفية الشارة الأخضر الفاتح */
+    color: var(--success-text);         /* لون نص الشارة الأخضر الداكن */
+}
+
+/* قسم أزرار التحكم والإجراءات */
+.actions {
+    display: flex;                      /* صف أزرار الإجراءات بجانب بعضها */
+    gap: 8px;                           /* الفاصل بين كل زر وآخر */
+}
+
+.btn-action {
+    background-color: var(--action-btn-bg); /* لون خلفية الأزرار الإفتراضي */
+    border: none;                       /* إلغاء حدود أزرار الإجراءات */
+    padding: 6px 12px;                  /* هوامش داخلية للزر */
+    border-radius: 6px;                 /* تدوير خفيف لحواف الزر */
+    color: var(--text-color);           /* لون الأيقونة أو النص بالزر */
+    font-size: 12px;                    /* حجم خط أزرار الإجراءات */
+    cursor: pointer;                    /* تحويل شكل المؤشر لعلامة اليد */
+}
+
+.btn-action:hover {
+    background-color: var(--action-btn-hover); /* تغيير خلفية الزر عند التمرير عليه */
+}
+
+/*------------------------------------------------------
+اضافة عميل جديد 
+--------------------------------------------------------*/
+/* خلفية النافذة المنبثقة */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  direction: inherit;
+}
+
+/* جسم النافذة */
+.modal-content {
+  background: #ffffff;
+  width: 90%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 1.25rem;
+  color: #1f2937;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+/* التنسيق الداخلي للنماذج */
+.form-section {
+  margin-bottom: 18px;
+}
+
+.section-title {
+  display: block;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #374151;
+  margin-bottom: 8px;
+  border-right: 3px solid #1d7cd6;
+  padding-right: 8px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+}
+
+.radio-group label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.form-group input {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #1d7cd6;
+  box-shadow: 0 0 0 2px rgba(29, 124, 214, 0.1);
+}
+
+/* الأزرار */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn-submit {
+  background-color: #1d7cd6;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-cancel {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* ملخص كشف الحساب */
+.statement-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.summary-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.summary-box span {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.summary-box strong {
+  font-size: 1.1rem;
+}
+
+/* جدول كشف الحساب */
+.statement-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.statement-table th, .statement-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.statement-table th {
+  background-color: #f3f4f6;
+  color: #374151;
+}

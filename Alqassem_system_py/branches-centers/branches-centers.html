@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكويد الفروع ومراكز التكلفة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="branches-centers.css">
+    <script src="../lang.js" defer></script>
+</head>
+<body>
+
+    <main class="main-content">
+
+    <div class="dashboard-container">
+        
+        <!-- 1. الهيدر وأزرار الإجراءات -->
+        <header class="page-header">
+            <div class="header-title">
+                <h2><i class="fa-solid fa-diagram-project"></i> <span id="br-title">إدارة وتكويد الفروع ومراكز التكلفة</span></h2>
+                <p id="br-subtitle">تحديد الهيكل التنظيمي، ربط المراكز بالحسابات، وإرفاق المستندات الرسمية للمواقع</p>
+            </div>
+            <div class="filter-controls">
+                <button class="btn-primary"><i class="fa-solid fa-plus"></i> <span id="br-btn-addbranch">إضافة فرع جديد</span></button>
+                <button class="btn-action"><i class="fa-solid fa-folder-plus"></i> <span id="br-btn-addcenter">إضافة مركز تكلفة</span></button>
+                <button class="btn-export"><i class="fa-solid fa-file-excel"></i> <span id="br-btn-export">تصدير البيانات</span></button>
+            </div>
+        </header>
+
+        <!-- 2. كروت المؤشرات السريعة (KPIs) -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-title" id="br-kpi1-title">إجمالي الفروع النشطة</span>
+                <div class="kpi-value">6 <span data-en="branches">فروع</span></div>
+                <span class="badge positive" id="br-kpi1-badge">تغطية: 3 مدن</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-title" id="br-kpi2-title">مراكز التكلفة الفرعية (Cost Centers)</span>
+                <div class="kpi-value">18 <span data-en="centers">مركزاً</span></div>
+                <span class="badge neutral" id="br-kpi2-badge">مقسمة حسب الأقسام والمشاريع</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-title" id="br-kpi3-title">مستندات وتراخيص قريبة الانتهاء</span>
+                <div class="kpi-value">2 <span data-en="documents">وثيقة</span></div>
+                <span class="badge negative" id="br-kpi3-badge">تتطلب التجديد خلال 30 يوماً</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-title" id="br-kpi4-title">الفرع الأعلى تحقيقاً للإيراد</span>
+                <div class="kpi-value">فرع الرياض الرئيسي</div>
+                <span class="badge positive" id="br-kpi4-badge">38% من إجمالي المبيعات</span>
+            </div>
+        </section>
+
+        <!-- 3. التبويبات الرئيسية للتنقل (Tabs) -->
+        <div class="budget-tabs">
+            <button class="tab-btn active"><i class="fa-solid fa-code-branch"></i> <span id="br-tab1">قائمة الفروع والتراخيص</span></button>
+            <button class="tab-btn"><i class="fa-solid fa-sitemap"></i> <span id="br-tab2">شجرة مراكز التكلفة (Cost Center Tree)</span></button>
+            <button class="tab-btn"><i class="fa-solid fa-folder-open"></i> <span id="br-tab3">أرشيف المستندات والوثائق</span></button>
+        </div>
+
+        <!-- 4. جدول إدارة الفروع والبيانات الأساسية -->
+        <section class="content-section">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-building"></i> <span id="br-table-title">دليل الفروع المعتمدة والوثائق الرسمية</span></h3>
+                <span class="badge neutral" id="br-table-badge">العدد: 6 فروع</span>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="benchmark-table">
+                    <thead>
+                        <tr>
+                            <th id="br-th-code">كود الفرع</th>
+                            <th id="br-th-name">اسم الفرع</th>
+                            <th id="br-th-city">المدينة / العنوان</th>
+                            <th id="br-th-manager">مدير الفرع</th>
+                            <th id="br-th-costcenter">مركز التكلفة المرتبط</th>
+                            <th id="br-th-cr">السجل التجاري / الرخصة</th>
+                            <th id="br-th-status">حالة الفرع</th>
+                            <th id="br-th-docs">المستندات الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>BR-001</code></td>
+                            <td><strong>فرع الرياض الرئيسي</strong></td>
+                            <td>الرياض - طريق الملك فهد</td>
+                            <td>أحمد المنصور</td>
+                            <td><span class="loc-tag">CC-101 (إداري/بيع)</span></td>
+                            <td>1010XXXXXX (<span data-en="Valid">ساري</span>)</td>
+                            <td><span class="tag tag-success" data-en="Active 🟢">نشط 🟢</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-icon" title="عرض الوثائق"><i class="fa-solid fa-paperclip"></i></button>
+                                    <button class="btn-icon" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>BR-002</code></td>
+                            <td><strong>فرع جدة - الكورنيش</strong></td>
+                            <td>جدة - حي الشاطئ</td>
+                            <td>خالد الغامدي</td>
+                            <td><span class="loc-tag">CC-102 (تشغيلي)</span></td>
+                            <td>4030XXXXXX (<span data-en="Valid">ساري</span>)</td>
+                            <td><span class="tag tag-success" data-en="Active 🟢">نشط 🟢</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-icon" title="عرض الوثائق"><i class="fa-solid fa-paperclip"></i></button>
+                                    <button class="btn-icon" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="status-warning">
+                            <td><code>BR-003</code></td>
+                            <td><strong>مستودع وقرع الدمام</strong></td>
+                            <td>الدمام - المنطقة الصناعية</td>
+                            <td>محمد الدوسري</td>
+                            <td><span class="loc-tag">CC-103 (لوجستي)</span></td>
+                            <td>2050XXXXXX (<span class="text-danger" data-en="Expiring Soon">ينتهي قريباً</span>)</td>
+                            <td><span class="tag tag-warning" data-en="Under Review 🟡">تحت المراجعة 🟡</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-icon text-danger" title="تحديث الترخيص"><i class="fa-solid fa-triangle-exclamation"></i></button>
+                                    <button class="btn-icon" title="تعديل"><i class="fa-solid fa-pen-to-square"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. نموذج تكويد مركز تكلفة/فرع جديد وإرفاق المستندات -->
+        <section class="form-section">
+            <div class="section-header">
+                <h3><i class="fa-solid fa-square-plus"></i> <span id="br-form-title">نموذج تكويد فرع / مركز تكلفة جديد</span></h3>
+            </div>
+            
+            <form class="setup-form">
+                <!-- الجزء الأول: البيانات الأساسية -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" id="br-lbl-code">كود الفرع / المركز *</label>
+                        <input type="text" class="search-input" placeholder="مثال: BR-004 أو CC-201" data-en-ph="Example: BR-004 or CC-201" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="br-lbl-name">اسم الفرع / المركز بالعربية *</label>
+                        <input type="text" class="search-input" placeholder="مثال: فرع مكة المكرمة" data-en-ph="Example: Makkah Branch" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="br-lbl-type">نوع التكويد *</label>
+                        <select class="select-input width-100">
+                            <option data-en="Commercial Branch">فرع تجاري (Branch)</option>
+                            <option data-en="Main Cost Center">مركز تكلفة تجميعي (Main Cost Center)</option>
+                            <option data-en="Sub Cost Center">مركز تكلفة فرعي (Sub Cost Center)</option>
+                            <option data-en="Project / Contract">مشروع / العقد (Project)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="br-lbl-parent">المركز الأب (Parent Center)</label>
+                        <select class="select-input width-100">
+                            <option data-en="None (Main Center)">بدون (مركز رئيسي)</option>
+                            <option>CC-100 - قطاع التجزئة والمبيعات</option>
+                            <option>CC-200 - القطاع اللوجستي والمخازن</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="br-lbl-manager">مدير الموقع / المسؤول</label>
+                        <input type="text" class="search-input" placeholder="اسم الموظف المسؤول" data-en-ph="Responsible employee name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="br-lbl-cr">رقم السجل التجاري / الترخيص</label>
+                        <input type="text" class="search-input" placeholder="رقم الوثيقة الرسمية" data-en-ph="Official document number">
+                    </div>
+                </div>
+
+                <!-- الجزء الثاني: رفع وتكويد الوثائق والمستندات -->
+                <div class="documents-upload-area">
+                    <h4 class="upload-title"><i class="fa-solid fa-file-arrow-up"></i> <span id="br-upload-title">إرفاق المستندات والوثائق الرسمية للمركز</span></h4>
+                    <div class="upload-grid">
+                        <div class="upload-card">
+                            <i class="fa-solid fa-file-contract upload-icon"></i>
+                            <span data-en="Lease / Ownership Contract">عقد الإيجار / الملكية</span>
+                            <input type="file" id="rent-doc" class="file-input">
+                            <label for="rent-doc" class="upload-btn" data-en="Choose File">اختر الملف</label>
+                        </div>
+                        <div class="upload-card">
+                            <i class="fa-solid fa-certificate upload-icon"></i>
+                            <span data-en="Commercial Registration Copy">صورة السجل التجاري</span>
+                            <input type="file" id="cr-doc" class="file-input">
+                            <label for="cr-doc" class="upload-btn" data-en="Choose File">اختر الملف</label>
+                        </div>
+                        <div class="upload-card">
+                            <i class="fa-solid fa-shield-cat upload-icon"></i>
+                            <span data-en="Municipality / Civil Defense License">رخصة البلدية / الدفاع المدني</span>
+                            <input type="file" id="license-doc" class="file-input">
+                            <label for="license-doc" class="upload-btn" data-en="Choose File">اختر الملف</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> <span id="br-btn-save">حفظ وتكويد البيانات</span></button>
+                    <button type="reset" class="btn-action" id="br-btn-cancel">إلغاء</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 6. الرقابة والربط المالي -->
+        <section class="insights-card">
+            <div class="insights-header">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <h4 id="br-insights-title">قواعد الربط المالي والتوجيه المحاسبي لمراكز التكلفة</h4>
+            </div>
+            <ul class="insights-list">
+                <li><strong>التوجيه الإجباري:</strong> تم تفعيل خاصية "إجبار اختيار مركز التكلفة" عند تسجيل أي سند صرف أو فاتورة مشتريات.</li>
+                <li><strong>الربط بالحسابات:</strong> مراكز التكلفة الفرعية ترتبط آلياً بحسابات قائمة الدخل (المصروفات والإيرادات) لتوليد تقرير ربحية الفرع.</li>
+                <li><strong>التنبيه الآلي:</strong> سيقوم النظام بإرسال تنبيه قبل 30 يوماً من تاريخ انتهاء السجل التجاري أو عقد الإيجار المرفق.</li>
+            </ul>
+        </section>
+
+    </div>
+    </main>
+
+</body>
+</html>

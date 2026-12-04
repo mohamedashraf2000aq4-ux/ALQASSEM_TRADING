@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاسم</title>
+   <link rel="stylesheet" href="page-main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    
+</head>
+
+<body>
+
+
+    <div class="dashboard-container">
+        <!--القائمة الجانبية-->
+        <aside class="sidebar">
+            <div class="sidebar-header" >
+                <img src="Login_screen_TR/LOGO.jpeg" alt="القاسم" class="sidebar-logo">
+                <h2> <span id="sidebar-title">القاسم</span></h2>
+            </div>
+
+            <ul class="sidebar-menu" <li> <a href="Main-screen/screen copy.html" class="active" target="main-frame">
+                    <span> <i class="fa-solid fa-chart-simple"></i></span> <span id="menu-dashboard">اللوحة
+                        الرئيسية</span></a></li>
+                <Li> <a href="Customer/main-page.html" target="main-frame"> <span> <i
+                                class="fa-solid fa-users"></i></span> <span id="menu-customers">العملاء</span></a></Li>
+                <li><a href="Supplier/supplier.html" target="main-frame"><span><i
+                                class="fa-solid fa-industry"></i></span> <span id="menu-suppliers">الموردين</span></a>
+                </li>
+                <li> <a href="sales/sales.html" target="main-frame"> <span> <i class="fa-solid fa-receipt"></i></span>
+                        <span id="menu-sales">المبيعات</span></a></li>
+                <li> <a href="purchases/purchase.html" target="main-frame"> <span> <i
+                                class="fa-solid fa-money-bill-transfer"></i></span>
+                        <span id="menu-purchases">المشتريات</span></a></li>
+                <li> <a href="expenses/expenses.html" target="main-frame"> <span> <i
+                                class="fa-solid fa-money-bill-transfer"></i></span>
+                        <span id="menu-expenses">المصروفات</span></a></li>
+                <li> <a href="cash-bank/cash-bank.html" target="main-frame"> <span> <i class=" fa-solid
+                        fa-calendar-days"></i></span> <span id="menu-payments">الخزائن والبنوك </span></a>
+                </li>
+                <li> <a href="profit-cost/profit-cost.html" target="main-frame"> <span> <i class="fa-solid fa-money-bill-wave"></i></span> <span id="menu-profit">
+                            التحليل المالي
+                            </span></a></li>
+                <li> <a href="inventory/inventory.html" target="main-frame"> <span> <i class="fa-solid fa-chart-line"></i></span> <span id="menu-products">المخزون
+                        </span></a></li>
+                <li> <a href="budget/budget.html" target="main-frame"> <span> <i class="fa-solid fa-box-open"></i></span> <span
+                            id="menu-liabilities">الموازنات المستقبلية
+                        </span></a></li>
+                <li> <a href="accounts/accounts.html" target="main-frame"> <span> <i class="fa-solid fa-vault"></i></span> <span id="menu-accounts">
+                            الحسابات</span></a></li>
+                <li> <a href="reports/reports.html" target="main-frame"> <span> <i class="fa-solid fa-coins"></i></span> <span id="menu-Reports">
+                            التقاير</span></a></li>
+                <li> <a href="branches-centers/branches-centers.html" target="main-frame"> <span> <i class="fa-solid fa-file-invoice"></i></span> <span id="menu-Centers">الفروع
+                            ومراكز التكلفة
+                        </span></a></li>
+                <li> <a href="notifications/notifications.html" target="main-frame"> <span> <i class="fa-solid fa-bell"></i></span> <span id="menu-Notifications">التنبيهات
+                        </span></a></li>
+                <li> <a href="settings/settings.html" target="main-frame"> <span> <i class="fa-solid fa-gear"></i></span> <span id="menu-Settings">الإعدادات
+                        </span></a></li>
+            </ul>
+
+        </aside>
+
+        <!-- الشريط العلوي الثابت: الترحيب + اللغة والإعدادات والمستخدم -->
+        <div class="top-bar">
+            <div class="top-welcome">
+                <h1 class="top-welcome-title">
+                    <span id="welcome-title">مرحباً بك ، في نظام القاسم للأنشطة التجارية</span>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </h1>
+                <p id="welcome-sub">«حساباتك في مكان واحد… من أول فاتورة لحد صافي الربح»</p>
+            </div>
+
+            <div class="top-actions">
+                <button type="button" id="langBtn" class="top-btn">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="lang-text">English</span>
+                </button>
+
+                <a href="settings/settings.html" target="main-frame" class="top-btn">
+                    <i class="fa-solid fa-gear"></i>
+                    <span id="top-settings">الإعدادات</span>
+                </a>
+
+                <div class="user-menu" id="userMenu">
+                    <button type="button" class="top-btn" onclick="toggleUserMenu()">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="top-user">المستخدم</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="user-dropdown">
+                        <a href="settings/settings.html" target="main-frame">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <span id="top-profile">الملف الشخصي</span>
+                        </a>
+                        <a href="Login_screen_TR/index.html" class="logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span id="top-logout">تسجيل الخروج</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <iframe name="main-frame" src="Main-screen/screen copy.html" class="main-frame"></iframe>
+
+
+    </div>
+
+<script src="lang.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاسم للتجارة</title>
+    <!--رابط صفحة CSS-->
+    <link rel="stylesheet" href="screen copy.css">
+    <!--  رابط ربط ملف css لضبط العرض على الجوال (متغيرات الألوان العامة) -->
+    <link rel="stylesheet" href="../page-main.css">
+    <!--رابط صفحة JS-->
+    <script src="Screen.js" defer></script>
+    <!--رابط استيراد الايقون -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!--  رابط استدعاء مكتبة Chart.js عبر شبكة توصيل المحتوى (CDN). -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- ============================================================
+             المحتوى الرئيسي للصفحة
+             ملاحظة: القائمة الجانبية والشريط العلوي في الصفحة الأم
+             (page-main.html) لذلك هنا لا نحتاج إزاحة جانبية.
+             ============================================================ -->
+        <main class="dash-main">
+
+            <!-- ========================================================
+                 1) شريط الفلترة: نطاق التاريخ + اختصارات سريعة
+                 ======================================================== -->
+            <div class="filter-bar animation" style="--anim-delay: 0.1s;">
+                <div class="date-filter-container">
+                    <div class="filter-group">
+                        <label for="from-date" id="filter-from">من</label>
+                        <input type="date" id="from-date" name="from-date">
+                    </div>
+                    <div class="filter-group">
+                        <label for="to-date" id="filter-to">إلى</label>
+                        <input type="date" id="to-date" name="to-date">
+                    </div>
+                    <button type="button" class="btn-filter" id="btn-filter">تطبيق الفلتر</button>
+                </div>
+
+                <div class="quick-ranges">
+                    <button type="button" class="range-btn" data-range="1" id="qr-month">هذا الشهر</button>
+                    <button type="button" class="range-btn" data-range="3" id="qr-quarter">ربع السنة</button>
+                    <button type="button" class="range-btn" data-range="6" id="qr-half">نصف السنة</button>
+                    <button type="button" class="range-btn active" data-range="year" id="qr-year">السنة الحالية</button>
+                    <button type="button" class="range-btn" data-range="all" id="qr-all">كل الشهور</button>
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 2) الكروت الرئيسية (Mبيعات - تكاليف - أرباح - تغطية السيولة)
+                 القيم الرقمية تملأها Screen.js — لا تضع نصاً ثابتاً هنا
+                 ======================================================== -->
+            <section class="kpi-grid animation" style="--anim-delay: 0.2s;">
+
+                <!-- كارت المبيعات -->
+                <article class="kpi-card kpi-sales">
+                    <div class="kpi-head">
+                        <div class="kpi-titles">
+                            <span class="kpi-title" id="card-sales">اجمالي المبيعات</span>
+                            <span class="kpi-scope" id="kpi-scope-1">—</span>
+                        </div>
+                        <i class="fa-solid fa-receipt kpi-icon"></i>
+                    </div>
+                    <div class="kpi-value-row">
+                        <span class="kpi-value" id="kpi-sales-value">0</span>
+                        <span class="kpi-currency">SR</span>
+                    </div>
+                    <div class="kpi-foot">
+                        <span class="badge positive" id="kpi-sales-badge">—</span>
+                        <span class="kpi-note" id="vs-prev">مقارنة بالشهر السابق</span>
+                    </div>
+                </article>
+
+                <!-- كارت التكاليف -->
+                <article class="kpi-card kpi-costs">
+                    <div class="kpi-head">
+                        <div class="kpi-titles">
+                            <span class="kpi-title" id="card-costs">اجمالي التكاليف</span>
+                            <span class="kpi-scope" id="kpi-scope-2">—</span>
+                        </div>
+                        <i class="fa-solid fa-money-bill-transfer kpi-icon"></i>
+                    </div>
+                    <div class="kpi-value-row">
+                        <span class="kpi-value" id="kpi-costs-value">0</span>
+                        <span class="kpi-currency">SR</span>
+                    </div>
+                    <div class="kpi-foot">
+                        <span class="badge warning" id="kpi-costs-badge">—</span>
+                        <span class="kpi-note" id="of-sales">من المبيعات</span>
+                    </div>
+                </article>
+
+                <!-- كارت الأرباح -->
+                <article class="kpi-card kpi-profit">
+                    <div class="kpi-head">
+                        <div class="kpi-titles">
+                            <span class="kpi-title" id="card-profit">إجمالي الأرباح</span>
+                            <span class="kpi-scope" id="kpi-scope-3">—</span>
+                        </div>
+                        <i class="fa-solid fa-money-bill-wave kpi-icon"></i>
+                    </div>
+                    <div class="kpi-value-row">
+                        <span class="kpi-value" id="kpi-profit-value">0</span>
+                        <span class="kpi-currency">SR</span>
+                    </div>
+                    <div class="kpi-foot">
+                        <span class="badge positive" id="kpi-profit-badge">—</span>
+                        <span class="kpi-note" id="margin-note">هامش الربح</span>
+                    </div>
+                </article>
+
+                <!-- كارت تغطية السيولة للإلتزمات -->
+                <article class="kpi-card kpi-cash">
+                    <div class="kpi-head">
+                        <div class="kpi-titles">
+                            <span class="kpi-title" id="card-cash">تغطية السيولة للإلتزمات</span>
+                            <span class="kpi-scope" id="kpi-scope-4">—</span>
+                        </div>
+                        <i class="fa-solid fa-cash-register kpi-icon"></i>
+                    </div>
+                    <div class="kpi-value-row">
+                        <span class="kpi-value" id="kpi-cash-value">0</span>
+                        <span class="kpi-currency" id="cash-unit">مرة</span>
+                    </div>
+                    <div class="kpi-foot">
+                        <span class="badge positive" id="kpi-cash-badge">—</span>
+                        <span class="kpi-note" id="coverage-note">نقدية متاحة ÷ مستحقات الموردين</span>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ========================================================
+                 3) الكروت المصغرة (مؤشرات تشغيلية سريعة)
+                 ======================================================== -->
+            <section class="mini-grid animation" style="--anim-delay: 0.3s;">
+                <div class="mini-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    <div class="tile-text">
+                        <span class="tile-title" id="mini-invoices">عدد الفواتير</span>
+                        <span class="tile-value" id="mini-invoices-value">0</span>
+                    </div>
+                </div>
+                <div class="mini-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <div class="tile-text">
+                        <span class="tile-title" id="mini-avg">متوسط قيمة الفاتورة</span>
+                        <span class="tile-value"><span id="mini-avg-value">0</span> <span class="tile-cur">SR</span></span>
+                    </div>
+                </div>
+                <div class="mini-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <div class="tile-text">
+                        <span class="tile-title" id="mini-collect">معدل التحصيل</span>
+                        <span class="tile-value" id="mini-collect-value">0%</span>
+                    </div>
+                </div>
+                <div class="mini-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="tile-text">
+                        <span class="tile-title" id="mini-receivable">الذمم المدينة (لنا)</span>
+                        <span class="tile-value"><span id="mini-receivable-value">0</span> <span class="tile-cur">SR</span></span>
+                    </div>
+                </div>
+                <div class="mini-tile">
+                    <div class="tile-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="tile-text">
+                        <span class="tile-title" id="mini-customers">عملاء نشطون</span>
+                        <span class="tile-value" id="mini-customers-value">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 4) داشبورد الأعمدة: مبيعات / تكاليف / أرباح كل شهر
+                 ======================================================== -->
+            <section class="panel animation" style="--anim-delay: 0.4s;">
+                <header class="panel-head">
+                    <div class="panel-titles">
+                        <h3 class="panel-title" id="panel-monthly-title">الأداء الشهري: المبيعات والتكاليف والأرباح</h3>
+                        <p class="panel-sub" id="panel-monthly-sub">أعمدة مقارنة + خط هامش الربح لكل شهر</p>
+                    </div>
+                </header>
+                <div class="panel-body chart-tall">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 5) شبكة معدلات النمو (مبيعات - أرباح - نقدية - عملاء)
+                 ======================================================== -->
+            <section class="grid-2 animation" style="--anim-delay: 0.5s;">
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-growth-sales-title">معدل نمو المبيعات شهرياً</h3>
+                            <p class="panel-sub" id="panel-growth-sales-sub">نسبة التغير عن الشهر السابق</p>
+                        </div>
+                        <span class="pill" id="pill-growth-sales">—</span>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="growthSalesChart"></canvas></div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-growth-profit-title">معدل نمو الأرباح شهرياً</h3>
+                            <p class="panel-sub" id="panel-growth-profit-sub">نسبة التغير في صافي الربح</p>
+                        </div>
+                        <span class="pill" id="pill-growth-profit">—</span>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="growthProfitChart"></canvas></div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-growth-cash-title">معدل نمو النقدية</h3>
+                            <p class="panel-sub" id="panel-growth-cash-sub">تغير رصيد الخزائن والبنوك</p>
+                        </div>
+                        <span class="pill" id="pill-growth-cash">—</span>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="growthCashChart"></canvas></div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-growth-customers-title">معدل نمو عدد العملاء</h3>
+                            <p class="panel-sub" id="panel-growth-customers-sub">نمو قاعدة العملاء النشطين</p>
+                        </div>
+                        <span class="pill" id="pill-growth-customers">—</span>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="growthCustChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 6) التزامات الموردين + التحصيلات الشهرية
+                 ======================================================== -->
+            <section class="grid-2 animation" style="--anim-delay: 0.6s;">
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-growth-suppliers-title">معدل نمو إلتزامات الموردين</h3>
+                            <p class="panel-sub" id="panel-growth-suppliers-sub">رصيد مستحقات الموردين وتغيره الشهري</p>
+                        </div>
+                        <span class="pill" id="pill-growth-suppliers">—</span>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="growthSupChart"></canvas></div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-collections-title">معدل التحصيلات من العملاء شهرياً</h3>
+                            <p class="panel-sub" id="panel-collections-sub">المحصَّل فعلياً مقابل نسبة التحصيل</p>
+                        </div>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="collectionsChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 7) لوحات إضافية: التدفق النقدي وتوزيع التكاليف
+                 ======================================================== -->
+            <section class="grid-2 animation" style="--anim-delay: 0.7s;">
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-cashflow-title">التدفق النقدي (مقبوضات / مدفوعات)</h3>
+                            <p class="panel-sub" id="panel-cashflow-sub">حركة النقد شهرياً وصافي التدفق</p>
+                        </div>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="cashflowChart"></canvas></div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-costmix-title">توزيع التكاليف حسب البند</h3>
+                            <p class="panel-sub" id="panel-costmix-sub">نسبة كل بند من إجمالي تكاليف الفترة</p>
+                        </div>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="costMixChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 8) لوحات إضافية: أعلى العملاء + أعمار الديون
+                 ======================================================== -->
+            <section class="grid-2 animation" style="--anim-delay: 0.8s;">
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-topcust-title">أعلى 5 عملاء بالمبيعات</h3>
+                            <p class="panel-sub" id="panel-topcust-sub">إجمالي المبيعات لكل عميل خلال السنة الحالية</p>
+                        </div>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="topCustChart"></canvas></div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-aging-title">أعمار الذمم المدينة</h3>
+                            <p class="panel-sub" id="panel-aging-sub">توزيع المبالغ المستحقة على العملاء حسب مدة التأخير (لقطة آنية)</p>
+                        </div>
+                    </header>
+                    <div class="panel-body chart-mid"><canvas id="agingChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 9) الجدول التفصيلي الشهري + لوحة التنبيهات
+                 ======================================================== -->
+            <section class="grid-table animation" style="--anim-delay: 0.9s;">
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-table-title">التفصيل الشهري للمبيعات والتكاليف والأرباح</h3>
+                            <p class="panel-sub" id="panel-table-sub">كل الأرقام المتاحة للفترة المختارة في جدول واحد</p>
+                        </div>
+                    </header>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th id="th-month">الشهر</th>
+                                    <th id="th-sales">المبيعات</th>
+                                    <th id="th-costs">التكاليف</th>
+                                    <th id="th-profit">الربح</th>
+                                    <th id="th-margin">هامش الربح</th>
+                                    <th id="th-collected">المحصَّل</th>
+                                    <th id="th-collect-rate">نسبة التحصيل</th>
+                                    <th id="th-customers">العملاء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthly-table-body"></tbody>
+                            <tfoot id="monthly-table-foot"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <header class="panel-head">
+                        <div class="panel-titles">
+                            <h3 class="panel-title" id="panel-alerts-title">قراءات النظام السريعة</h3>
+                            <p class="panel-sub" id="panel-alerts-sub">ملاحظات محسوبة تلقائياً من بيانات الفترة</p>
+                        </div>
+                    </header>
+                    <ul class="alerts-list" id="alerts-list"></ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../lang.js" defer></script>
+</body>
+
+</html>

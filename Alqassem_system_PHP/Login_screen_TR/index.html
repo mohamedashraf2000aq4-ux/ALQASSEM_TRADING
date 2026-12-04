@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- زر تبديل اللغة -->
+    <div class="lang-switch-container">
+        <button type="button" id="langBtn" class="lang-btn" onclick="langchange()">
+            <i class="fa-solid fa-globe"></i>
+            <span id="lang-text" >English</span>
+        </button>
+    </div>
+
+    <!-- 1. الحاوية الرئيسية لتوسيط الكارت في منتصف الشاشة -->
+    <div class="login-container">
+
+        <!-- 2. كارت تسجيل الدخول -->
+        <div class="login-card">
+            <div class="Logo-container">
+                <img src="LOGO.jpeg" alt="Alqassem System Logo" class="Logo-main">
+            </div>
+            <h1 class="welcome" id="welcome-text">اهلا بك في نظام القاسم </h1>
+            <h2 id="login-title">تسجيل الدخول</h2>
+            <p id="sub-title">أدخل بياناتك للمتابعة</p>
+
+            <!-- 3. النموذج -->
+            <form action="{% url 'login' %}" method="POST">
+
+                <!-- حقل البريد -->
+                <div class="form-group">
+                    <label id="email-label">البريد الإلكتروني</label>
+                    <input type="email" name="email" id="email" required placeholder="example@gmail.com">
+                </div>
+
+                <!--  كلمة المرور -->
+                <div class="form-group password-wrapper">
+                    <label  id="password-label">كلمة السر  </label>
+                    <input type="password" id="passwordInput" placeholder="••••••••" required>
+                    <i class="fa-regular fa-eye" id="togglePassword" onclick="iqon()"></i>
+                </div>
+
+                <!-- زر الدخول -->
+                <button type="submit" id="submit-btn">دخول</button>
+
+            </form>
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,787 @@
+/* استيراد خط Cairo من مكتبة خطوط جوجل لاستخدامه في تصميم التصميم */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+/* تعريف كافة المتغيرات الرئيسية للألوان، الخلفيات، والظلال لإعادة استخدامها وسهولة تعديلها */
+:root {
+    --primary-color: #1d7cd6;      /* اللون الأساسي للموقع */
+    --secondary-color: #1b3c6e;    /* اللون الثانوي (للشارات الإيجابية أو النصوص الخضراء) */
+    --success-color: #1d7cd6;      /* لون حالة النجاح الرئيسي (الأخضر) */
+    --success-bg: #e0f2fe;         /* خلفية الشارات الخضراء (مكتمل السداد) */
+    --success-text: #1b3c6e;       /* نص الشارات الخضراء */
+    --warning-bg: #fef9c3;         /* خلفية الشارات الصفراء (مستحق السداد) */
+    --warning-text: #a16207;       /* نص الشارات الصفراء */
+    --danger-color: #e74c3c;       /* لون الحالات التحذيرية/الديون (الأحمر) */
+    --bg-color: #f4f7fe;           /* لون الخلفية العامة للصفحة */
+    --sidebar-bg: #0D1424;         /* لون خلفية القائمة الجانبية الداكنة */
+    --sidebar-hover-bg: #334155;   /* لون خلفية عناصر القائمة عند مرور المؤشر عليها */
+    --card-bg: #ffffff;           /* لون خلفية الكروت والجداول */
+    --table-header-bg: #fafbfc;    /* لون خلفية رؤوس الجداول */
+    --action-btn-bg: #f1f5f9;      /* لون خلفية أزرار الإجراءات */
+    --action-btn-hover: #e2e8f0;   /* لون الخلفية لأزرار الإجراءات عند التأشير */
+    --text-color: #0D1424;         /* لون النص الداكن الأساسي */
+    --text-dark: #1a252f;          /* لون النص شديد الدكنة (للعناوين) */
+    --text-muted: #7f8c8d;         /* لون النصوص الرمادية/الفرعية */
+    --text-sidebar: #94A3B8;       /* لون نصوص عناصر القائمة الجانبية */
+    --text-white: #ffffff;         /* لون النصوص البيضاء */
+    --border-color: #e9edf7;       /* لون الحدود الفاصلة الأساسي */
+    --border-light: #edf2f7;       /* لون الحدود الفاصلة الخفيفة داخل الجداول */
+    --border-input: #dcdfe6;       /* لون حدود مدخلات البحث والقوائم المنسدلة */
+    --shadow-main: 0px 18px 40px rgba(112, 144, 176, 0.12); /* الظل الأساسي للمكونات الكبيرة */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);           /* الظل الخفيف للبطاقات */
+}
+
+/* ضبط إعدادات التنسيق العام لكافة مكونات الصفحة */
+* {
+    margin: 0;                          /* تصفير الهوامش الخارجية الافتراضية */
+    padding: 0;                         /* تصفير الهوامش الداخلية الافتراضية */
+    box-sizing: border-box;             /* إدراج الحدود والهوامش ضمن الحجم الكلي للعنصر */
+    font-family: 'Cairo', sans-serif;   /* تطبيق خط Cairo على جميع العناصر */
+}
+
+/* تنسيقات جسم الصفحة العام */
+body {
+    background-color: var(--bg-color);  /* تعيين لون الخلفية العامة للصفحة */
+    color: var(--text-color);           /* تعيين لون النص الافتراضي */
+    direction: inherit;                 /* ياخد الاتجاه من وسم html حسب اللغة */
+}
+
+/* الحاوية الرئيسية للوحة التحكم */
+.dashboard-container {
+    display: flex;                      /* استخدام Flexbox لصف عناصر الصفحة بجانب بعضها */
+    min-height: 100vh;                  /* جعل الحاوية تأخذ كامل ارتفاع الشاشة على الأقل */
+}
+
+
+/* حاوية المحتوى الرئيسي */
+.main-content {
+    margin-right: 260px; /* دفع المحتوى يسار القائمة الثابتة */
+    flex: 1;
+    min-width: 0;
+    padding: 20px; /* يمكنك تقليلها إلى 20px لتوفير مساحة أوسع */
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 260px); /* تقليل عرض المحتوى بمقدار عرض القائمة لكي لا يرحل للشمال */
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* دعم اتجاه اللغة الإنجليزية LTR */
+html[dir="ltr"] .main-content {
+    margin-right: 0;                    /* تصفير الإزاحة اليمنى */
+    margin-left: 260px;                 /* ترك مسافة القائمة على اليسار */
+    width: calc(100% - 260px);          /* تصغير العرض بقدر مساحة القائمة */
+    text-align: left;                   /* محاذاة النص لليسار */
+}
+
+/* فئة التنشيط الخاصة بالإجبار وتأكيد اللون الأخضر */
+.active {
+    background-color: var(--primary-color) !important; /* إجبار الخلفية لتكون اللون الأزرق النشط */
+    color: var(--text-white) !important;                /* إجبار النص ليكون باللون الأبيض */
+    font-weight: bold !important;                       /* جعل الخط عريضاً */
+    border-right: 4px solid var(--primary-color) !important; /* إضافة شريط ملون على الحافة اليمنى */
+    border-radius: 8px 0 0 8px !important;              /* تدوير الحواف من جهة اليسار فقط */
+}
+
+.sidebar ul.menu li a.active i,
+.sidebar ul.menu li a.active span {
+    color: var(--text-white) !important;               /* إجبار لون النص والأيقونة الداخلية على اللون الأبيض */
+}
+
+/*------------------------------------------------------------------------------------*/
+
+/* --- الهيدر العلوي --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header-title h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.header-title p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* --- الأزرار --- */
+.btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+    white-space: nowrap; /*منع كسر الخط وجعل الكلام على سطر واحد*/
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-white);
+}
+.btn-success {
+    background-color: var(--success-color);
+    color: var(--text-white);
+}
+
+.btn-primary:hover {
+    background-color: #1d436c;
+}
+
+.btn-lang {
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border-input);
+}
+
+/* --- شبكة الكروت (Stats Grid) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+}
+
+.card-title {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-value span {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.text-danger { color: var(--danger-color); }
+.text-success { color: var(--success-color); }
+
+/* --- شريط البحث والتصفية --- */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-select {
+    padding: 10px 15px;
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    outline: none;
+    font-size: 16px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 38px 10px 15px;
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    outline: none;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+/* --- جدول المبيعات --- */
+.table-container {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-main);
+    border: 1px solid var(--border-color);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.data-table th {
+    background-color: var(--table-header-bg);
+    padding: 15px;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- تفاصيل العميل --- */
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    background-color: var(--border-color);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.customer-name {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.customer-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* --- الشارات والأزرار --- */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.badge-warning {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.badge-success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    background-color: var(--action-btn-bg);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.btn-action:hover {
+    background-color: var(--action-btn-hover);
+    color: var(--text-dark);
+}
+
+
+/* --- قسم كارت أكثر العملاء مبيعات --- */
+.top-customers-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.card-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-header h3 i {
+    color: #f59e0b; /* لون الكأس الذهبي */
+}
+
+.card-header .sub-title {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.top-customers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.customer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background-color: var(--table-header-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+}
+
+.rank-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    margin-left: 15px;
+}
+
+/* ألوان المراتب الثلاث */
+.rank-1 .rank-badge { background-color: #fef3c7; color: #d97706; } /* المركز الأول - ذهبي */
+.rank-2 .rank-badge { background-color: #e2e8f0; color: #475569; } /* المركز الثاني - فضي */
+.rank-3 .rank-badge { background-color: #ffedd5; color: #c2410c; } /* المركز الثالث - برونزي */
+
+.customer-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.customer-details .info {
+    display: flex;
+    flex-direction: column;
+}
+
+.customer-details .name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.customer-details .count {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.amount-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 200px;
+    gap: 6px;
+}
+
+.amount-info .total-amount {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary-color);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    display: block;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+}
+/*_____________________________________________*/
+/* خلفية النافذة المنبثقة */
+/*______________________________________________*/
+/* reset & box-sizing لضمان عدم خروج العناصر */
+.modal-content *, .modal-content *::before, .modal-content *::after {
+  box-sizing: border-box !important;
+}
+
+/* خلفية النافذة المنبثقة */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 99999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  /* background-color: rgba(0, 0, 0, 0.5); */
+  /* backdrop-filter: blur(4px); */
+  direction: inherit;
+}
+
+/* جسم النافذة */
+.modal-content {
+  background-color: #ffffff;
+  margin: 30px 285px;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 1360px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* الهيدر */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1f2937;
+}
+
+.close-btn {
+  font-size: 24px;
+  font-weight: bold;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #111827;
+}
+
+/* توزيع الحقول في صفوف */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.form-group input, 
+.form-group select {
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  background-color: #fff;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  border-color: #1d7cd6;
+  box-shadow: 0 0 0 3px rgba(29, 124, 214, 0.1);
+}
+
+/* --- تنسيق قائمة البحث عن العميل --- */
+.search-container {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 999999;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f7ff;
+}
+
+.dropdown-item .customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: right;
+}
+
+.dropdown-item .customer-name {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.875rem;
+}
+
+.dropdown-item .customer-addr {
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+}
+
+.dropdown-item .vat-badge {
+  font-size: 0.725rem;
+  color: #1d7cd6;
+  background-color: #e0f2fe;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --- باقي التنسيقات --- */
+.divider {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 20px 0;
+}
+
+/* جدول البنود */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  min-width: 700px;
+}
+
+.items-table th {
+  background-color: #f9fafb;
+  padding: 10px;
+  color: #4b5563;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.items-table td {
+  padding: 8px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.items-table input, 
+.items-table select {
+  width: 100%;
+  height: 36px;
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.items-table input[readonly] {
+  background-color: #f3f4f6;
+  color: #374151;
+  font-weight: bold;
+}
+
+.btn-remove-row {
+  background: #fee2e2;
+  color: #ef4444;
+  border: none;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-remove-row:hover {
+  background: #fca5a5;
+}
+
+.btn-add-row {
+  background-color: #f0f7ff;
+  color: #1d7cd6;
+  border: 1px solid #bae6fd;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.btn-add-row:hover {
+  background-color: #e0f2fe;
+}
+
+/* ملخص الحسابات */
+.invoice-summary {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.summary-box {
+  width: 100%;
+  max-width: 350px;
+  background-color: #f9fafb;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.summary-item.grand-total {
+  border-top: 2px solid #e5e7eb;
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #1d7cd6;
+}
+
+/* الأزرار العلوية والسفلية */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn-submit {
+  background-color: #1d7cd6;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-submit:hover {
+  background-color: #1b3c6e;
+}
+
+.btn-cancel {
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-cancel:hover {
+  background-color: #e5e7eb;
+}

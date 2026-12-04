@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القاسم للتجارة</title>
+    <!--ربط مع Css-->
+    <link rel="stylesheet" href="purchase.css">
+    <!--ربط مع جافا اسكريبت لتغيير  من العربية للانجليزية-->
+    <!-- <script src="..//Login_screen_TR/script.js" defer></script> -->
+    <!--رابط استدعاء ايقونات-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="../lang.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <!-- المحتوى الرئيسي للصفحة -->
+        <main class="main-content">
+            <!-- الهيدر العلوي للصفحة -->
+            <header class="page-header">
+                <div class="header-title">
+                    <h1><i class="fa-solid fa-cart-shopping"></i> <span id="purch-title">إدارة المشتريات</span></h1>
+                    <p id="purch-subtitle">عرض عمليات المشتريات، فواتير الموردين والمدفوعات</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-success"><i class="fa-solid fa-plus"></i> <span id="purch-btn-invoice">إنشاء فاتورة مشتريات</span></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-file-invoice"></i> <span id="purch-btn-request">طلب شراء</span></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-cart-flatbed"></i> <span id="purch-btn-order">أمر شراء</span></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-boxes-packing"></i> <span id="purch-btn-receive">إذن استلام</span></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-money-bill-transfer"></i> <span id="purch-btn-payment">سند صرف</span></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-arrow-rotate-left"></i> <span id="purch-btn-return">مرتجع مشتريات</span></button>
+                </div>
+            </header>
+
+            <!-- كروت الإحصائيات -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p class="card-title" id="purch-stat-total">إجمالي المشتريات</p>
+                    <div class="stat-value">ج.م 420,000</div>
+                </div>
+                <div class="stat-card">
+                    <p class="card-title" id="purch-stat-paid">الفواتير المسددة</p>
+                    <div class="stat-value text-success">ج.م 350,000</div>
+                </div>
+                <div class="stat-card">
+                    <p class="card-title" id="purch-stat-due">المبالغ المستحقة (علينا)</p>
+                    <div class="stat-value text-danger">ج.م 70,000</div>
+                </div>
+                <div class="stat-card">
+                    <p class="card-title" id="purch-stat-count">عدد فواتير الشراء</p>
+                    <div class="stat-value">112 <span id="purch-stat-count-unit">فاتورة</span></div>
+                </div>
+            </section>
+
+            <!-- قسم أكثر الموردين توريداً -->
+            <section class="top-customers-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-truck-ramp-box"></i> <span id="purch-top-title">أكثر الموردين توريداً</span></h3>
+                    <span class="sub-title" id="purch-top-sub">أعلى 3 موردين تعاملاً هذا الشهر</span>
+                </div>
+
+                <div class="top-customers-list">
+                    <!-- المورد الأول -->
+                    <div class="customer-item rank-1">
+                        <div class="rank-badge">1</div>
+                        <div class="customer-details">
+                            <div class="avatar">م</div>
+                            <div class="info">
+                                <span class="name"> مؤسسة عثمان محمد </span>
+                                <span class="count">15 <span data-en="purchase invoices">فاتورة شراء</span></span>
+                            </div>
+                        </div>
+                        <div class="amount-info">
+                            <span class="total-amount">ج.م 80,000</span>
+                            <span class="progress-bar-container">
+                                <span class="progress-bar" style="width: 85%;"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- المورد الثاني -->
+                    <div class="customer-item rank-2">
+                        <div class="rank-badge">2</div>
+                        <div class="customer-details">
+                            <div class="avatar">ش</div>
+                            <div class="info">
+                                <span class="name">شركة النور للتجارة</span>
+                                <span class="count">9 <span data-en="purchase invoices">فواتير شراء</span></span>
+                            </div>
+                        </div>
+                        <div class="amount-info">
+                            <span class="total-amount">ج.م 50,000</span>
+                            <span class="progress-bar-container">
+                                <span class="progress-bar" style="width: 65%;"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- المورد الثالث -->
+                    <div class="customer-item rank-3">
+                        <div class="rank-badge">3</div>
+                        <div class="customer-details">
+                            <div class="avatar">م</div>
+                            <div class="info">
+                                <span class="name">مصنع الشرق للصناعات</span>
+                                <span class="count">6 <span data-en="purchase invoices">فواتير شراء</span></span>
+                            </div>
+                        </div>
+                        <div class="amount-info">
+                            <span class="total-amount">ج.م 40,000</span>
+                            <span class="progress-bar-container">
+                                <span class="progress-bar" style="width: 45%;"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- شريط التصفية والبحث -->
+            <section class="filter-bar">
+                <select class="filter-select">
+                    <option value="" id="purch-filter-all">جميع حالات السداد</option>
+                    <option value="paid" id="purch-filter-paid">مسددة بالكامل</option>
+                    <option value="partial" id="purch-filter-partial">مستحق السداد (جزئي)</option>
+                    <option value="unpaid" id="purch-filter-unpaid">غير مسددة</option>
+                </select>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="أبحث برقم فاتورة الشراء، اسم المورد، أو السجل التجاري..." data-en-ph="Search by purchase invoice no., supplier name, or CR...">
+                </div>
+            </section>
+
+            <!-- جدول المشتريات -->
+            <section class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th id="purch-th-num">رقم فاتورة الشراء</th>
+                            <th id="purch-th-supplier">اسم المورد</th>
+                            <th id="purch-th-date">تاريخ الشراء</th>
+                            <th id="purch-th-total">إجمالي الفاتورة</th>
+                            <th id="purch-th-remaining">المبلغ المتبقي (علينا)</th>
+                            <th id="purch-th-status">حالة السداد</th>
+                            <th id="purch-th-actions">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#PUR-2026-001</strong></td>
+                            <td>
+                                <div class="customer-info">
+                                    <div class="avatar">م</div>
+                                    <div>
+                                        <div class="customer-name">مؤسسة الأمل للتوريدات</div>
+                                        <div class="customer-sub">الرياض</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>2026-08-20</td>
+                            <td>ج.م 55,000</td>
+                            <td class="text-danger">ج.م 15,000</td>
+                            <td><span class="badge badge-warning" data-en="Partially Due">مستحق (جزئي)</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-action"><i class="fa-solid fa-eye"></i> <span data-en="View">عرض</span></button>
+                                    <button class="btn-action"><i class="fa-solid fa-print"></i> <span data-en="Print">طباعة</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#PUR-2026-002</strong></td>
+                            <td>
+                                <div class="customer-info">
+                                    <div class="avatar">ش</div>
+                                    <div>
+                                        <div class="customer-name">شركة النور للتجارة</div>
+                                        <div class="customer-sub">جدة</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>2026-08-18</td>
+                            <td>ج.م 32,000</td>
+                            <td class="text-success">ج.م 0.00</td>
+                            <td><span class="badge badge-success" data-en="Fully Paid">مسددة بالكامل</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn-action"><i class="fa-solid fa-eye"></i> <span data-en="View">عرض</span></button>
+                                    <button class="btn-action"><i class="fa-solid fa-print"></i> <span data-en="Print">طباعة</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
